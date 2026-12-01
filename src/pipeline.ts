@@ -1,7 +1,7 @@
 /* raw OSM snapshots + the curated files -> the two published data files. Pure and deterministic:
    the same inputs always give byte-identical output (no clock, sorted keys and rows). */
 import {
-  CC0, ODBL, ONLINE_CATEGORIES, ONLINE_FORMAT, PLACE_CATEGORIES, PLACES_FORMAT, SCHEMA_VERSION,
+  CC0, ODBL, ONLINE_CATEGORIES, ONLINE_FORMAT, PLACE_CATEGORIES, PLACES_FORMAT, SCHEMA_VERSION, VERSION,
   type OnlineFile, type Place, type PlacesFile, type SourceInfo,
 } from './schema.js';
 import { elementToPlace, type ElementContext, type OverpassResponse, type Rejection } from './osm.js';
@@ -46,7 +46,7 @@ function richness(p: Place): number {
 }
 
 /** Stable key order for every row, so the JSON is byte-identical run to run. */
-const PLACE_KEYS: (keyof Place)[] = ['id', 'name', 'category', 'kind', 'lat', 'lon', 'address', 'city', 'country', 'hours', 'website', 'phone', 'brand', 'checked', 'tag', 'osm'];
+const PLACE_KEYS: (keyof Place)[] = ['id', 'name', 'category', 'kind', 'lat', 'lon', 'address', 'city', 'country', 'cc', 'hours', 'website', 'phone', 'brand', 'checked', 'tag', 'osm'];
 function ordered<T extends object>(row: T, keys: (keyof T)[]): T {
   const out = {} as T;
   for (const k of keys) if (row[k] !== undefined) out[k] = row[k];
@@ -109,8 +109,10 @@ export function buildDataset(input: BuildInput): { places: PlacesFile; online: O
     if (prev) { report.duplicates.push({ kept: prev.id + ' (' + prev.name + ')', dropped: s.id + ' (' + s.name + ')', why: 'same-domain' }); continue; }
     byId.set(s.id, s);
   }
-  const shops = [...byId.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-    .map((s) => ordered(s, ['id', 'name', 'category', 'url', 'how', 'processor', 'evidence', 'checked', 'country', 'note']));
+  // In the order they were added (the curated file is append-only), so a diff between two releases shows
+  // the new rows at the end and the page can show "Recently added" without a clock.
+  const shops = [...byId.values()]
+    .map((s) => ordered(s, ['id', 'name', 'category', 'url', 'how', 'processor', 'evidence', 'checked', 'added', 'stale', 'country', 'note']));
 
   const pc = Object.fromEntries(PLACE_CATEGORIES.map((c) => [c, places.filter((p) => p.category === c).length])) as PlacesFile['counts'];
   pc.total = places.length;
@@ -118,8 +120,8 @@ export function buildDataset(input: BuildInput): { places: PlacesFile; online: O
   oc.total = shops.length;
 
   return {
-    places: { format: PLACES_FORMAT, version: SCHEMA_VERSION, dataAsOf: maxIso(sources.map((s) => s.asOf)), licence: ODBL, sources, counts: pc, places },
-    online: { format: ONLINE_FORMAT, version: SCHEMA_VERSION, dataAsOf: maxIso(shops.map((s) => s.checked + 'T00:00:00Z')), licence: CC0, counts: oc, shops },
+    places: { format: PLACES_FORMAT, version: SCHEMA_VERSION, release: VERSION, dataAsOf: maxIso(sources.map((s) => s.asOf)), licence: ODBL, sources, counts: pc, places },
+    online: { format: ONLINE_FORMAT, version: SCHEMA_VERSION, release: VERSION, dataAsOf: maxIso(shops.map((s) => s.checked + 'T00:00:00Z')), licence: CC0, counts: oc, shops },
     report,
   };
 }

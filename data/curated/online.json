@@ -6,7 +6,8 @@
   "how": "direct",
   "evidence": "https://www.tesla.com/support/dogecoin",
   "checked": "2026-12-01",
-  "note": "purchase eligible Tesla products using Dogecoin on the Tesla Shop"
+  "note": "purchase eligible Tesla products using Dogecoin on the Tesla Shop",
+  "added": "2026-12-01"
  },
  {
   "name": "Bitrefill",
@@ -15,7 +16,8 @@
   "how": "direct",
   "evidence": "https://www.bitrefill.com/",
   "checked": "2026-12-01",
-  "note": "Which cryptocurrencies do you support? ... Litecoin, Dogecoin, Solana or Dash and more"
+  "note": "Which cryptocurrencies do you support? ... Litecoin, Dogecoin, Solana or Dash and more",
+  "added": "2026-12-01"
  },
  {
   "name": "ShibeShip",
@@ -24,7 +26,8 @@
   "how": "direct",
   "evidence": "https://shibeship.com/",
   "checked": "2026-12-01",
-  "note": "Buy and sell with Dogecoin on ShibeShip"
+  "note": "Buy and sell with Dogecoin on ShibeShip",
+  "added": "2026-12-01"
  },
  {
   "name": "1Gbits",
@@ -33,7 +36,8 @@
   "how": "processor",
   "evidence": "https://1gbits.com/vps-with-dogecoin/",
   "checked": "2026-12-01",
-  "note": "using various cryptocurrencies, including Dogecoin, Bitcoin, and more"
+  "note": "using various cryptocurrencies, including Dogecoin, Bitcoin, and more",
+  "added": "2026-12-01"
  },
  {
   "name": "COIN.HOST",
@@ -43,7 +47,8 @@
   "evidence": "https://coin.host/vps-hosting/dogecoin",
   "checked": "2026-12-01",
   "country": "CH",
-  "note": "Dogecoin (DOGE) Accepted"
+  "note": "Dogecoin (DOGE) Accepted",
+  "added": "2026-12-01"
  },
  {
   "name": "Rad Web Hosting",
@@ -52,7 +57,8 @@
   "how": "processor",
   "evidence": "https://radwebhosting.com/dogecoin-vps",
   "checked": "2026-12-01",
-  "note": "pay with Dogecoin if the checkout gateway currently supports it; FAQ lists Dogecoin (DOGE)"
+  "note": "pay with Dogecoin if the checkout gateway currently supports it; FAQ lists Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "K9 Rescue International",
@@ -61,7 +67,8 @@
   "how": "direct",
   "evidence": "https://k9-rescue.org/donate-bitcoin/",
   "checked": "2026-12-01",
-  "note": "We can receive ... memecoins such as Dogecoin"
+  "note": "We can receive ... memecoins such as Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "USO (United Service Organizations)",
@@ -71,7 +78,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.uso.org/take-action/donate-cryptocurrency",
   "checked": "2026-12-01",
-  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "ExtraVM",
@@ -81,7 +89,8 @@
   "evidence": "https://extravm.com/crypto-vps",
   "checked": "2026-12-01",
   "country": "US",
-  "note": "We accept 50+ cryptocurrencies including ... Dogecoin (DOGE)"
+  "note": "We accept 50+ cryptocurrencies including ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "The Cure Starts Now Foundation",
@@ -90,7 +99,8 @@
   "how": "direct",
   "evidence": "https://thecurestartsnow.org/donate/crypto/",
   "checked": "2026-12-01",
-  "note": "We accept the following cryptocurrencies: Bitcoin (BTC), Ether (ETH), Dogecoin (DOGE)"
+  "note": "We accept the following cryptocurrencies: Bitcoin (BTC), Ether (ETH), Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "VPN Unlimited (KeepSolid)",
@@ -100,7 +110,8 @@
   "processor": "BitPay",
   "evidence": "https://www.vpnunlimited.com/help/manuals/buy-vpn-with-bitpay",
   "checked": "2026-12-01",
-  "note": "You can pay for VPN Unlimited subscription using the following cryptocurrencies: ... Dogecoin (DOGE)"
+  "note": "You can pay for VPN Unlimited subscription using the following cryptocurrencies: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Coinsbee",
@@ -110,7 +121,8 @@
   "evidence": "https://www.coinsbee.com/en/buy-gift-cards-with-dogecoin/",
   "checked": "2026-12-01",
   "country": "DE",
-  "note": "checkout step \"Pay with DOGE\""
+  "note": "checkout step \"Pay with DOGE\"",
+  "added": "2026-12-01"
  },
  {
   "name": "HelloSIM",
@@ -119,7 +131,8 @@
   "how": "processor",
   "evidence": "https://hellosim.net/en/resources/blog/buy-esim-with-dogecoin",
   "checked": "2026-12-01",
-  "note": "Yes, you can buy a HelloSIM travel eSIM with Dogecoin (DOGE)"
+  "note": "Yes, you can buy a HelloSIM travel eSIM with Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Genghis",
@@ -130,7 +143,8 @@
   "evidence": "https://www.genghis.pro/buy-gift-cards-with-dogecoin",
   "checked": "2026-12-01",
   "country": "GB",
-  "note": "Genghis accepts Dogecoin (DOGE) at checkout"
+  "note": "Genghis accepts Dogecoin (DOGE) at checkout",
+  "added": "2026-12-01"
  },
  {
   "name": "Incognet",
@@ -139,7 +153,8 @@
   "how": "direct",
   "evidence": "https://incognet.io/domain-registration",
   "checked": "2026-12-01",
-  "note": "We accept XMR, BTC, LTC, and DOGE and process these transactions in-house"
+  "note": "We accept XMR, BTC, LTC, and DOGE and process these transactions in-house",
+  "added": "2026-12-01"
  },
  {
   "name": "Navicosoft",
@@ -149,7 +164,8 @@
   "evidence": "https://www.navicosoft.com/buy-domain-with-dogecoin/",
   "checked": "2026-12-01",
   "country": "AU",
-  "note": "Navicosoft offers its customers to purchase domains with Dogecoin"
+  "note": "Navicosoft offers its customers to purchase domains with Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "RoyalHost",
@@ -159,7 +175,8 @@
   "processor": "Coinom",
   "evidence": "https://royalhost.net/en/domain",
   "checked": "2026-12-01",
-  "note": "payment options ... Dogecoin (DOGE)"
+  "note": "payment options ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "St. Louis Children's Hospital Foundation",
@@ -169,7 +186,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.stlouischildrens.org/foundation/ways-to-give/donate-funds/cryptocurrency",
   "checked": "2026-12-01",
-  "note": "Which Cryptocurrencies do you accept? ... Dogecoin (DOGE)"
+  "note": "Which Cryptocurrencies do you accept? ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Pediatric Cancer Research Foundation",
@@ -179,7 +197,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.pcrf-kids.org/contribute-cure/cryptocurrency/",
   "checked": "2026-12-01",
-  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "American Cancer Society",
@@ -189,7 +208,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.cancer.org/donate/donate-crypto.html",
   "checked": "2026-12-01",
-  "note": "accepted assets ... Dogecoin (DOGE)"
+  "note": "accepted assets ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Brain & Behavior Research Foundation",
@@ -199,7 +219,8 @@
   "processor": "The Giving Block",
   "evidence": "https://bbrfoundation.org/page/donate-cryptocurrency",
   "checked": "2026-12-01",
-  "note": "We accept the following cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "We accept the following cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Alpha Delta Pi Foundation",
@@ -209,7 +230,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.alphadeltapi.org/foundation/cryptocurrency/",
   "checked": "2026-12-01",
-  "note": "Solana (SOL), Dogecoin (DOGE), Shiba Inu (SHIB)"
+  "note": "Solana (SOL), Dogecoin (DOGE), Shiba Inu (SHIB)",
+  "added": "2026-12-01"
  },
  {
   "name": "JM Bullion",
@@ -218,7 +240,8 @@
   "how": "processor",
   "evidence": "https://www.jmbullion.com/faq/other-cryptos/",
   "checked": "2026-12-01",
-  "note": "We accept Bitcoin (BTC), Bitcoin Cash (BCH), Ethereum (ETH), Wrapped Bitcoin (WBTC), Dogecoin (DOGE)"
+  "note": "We accept Bitcoin (BTC), Bitcoin Cash (BCH), Ethereum (ETH), Wrapped Bitcoin (WBTC), Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Provident Metals",
@@ -227,7 +250,8 @@
   "how": "processor",
   "evidence": "https://help.providentmetals.com/article/259-do-you-take-other-cryptocurrencies",
   "checked": "2026-12-01",
-  "note": "We accept Bitcoin (BTC) ... Dogecoin (DOGE)"
+  "note": "We accept Bitcoin (BTC) ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "APMEX",
@@ -237,7 +261,8 @@
   "processor": "BitPay",
   "evidence": "https://www.apmex.com/bitpay-and-cryptocurrencies",
   "checked": "2026-12-01",
-  "note": "APMEX customers can pay using Bitcoin, Bitcoin Cash, Ethereum and Dogecoin"
+  "note": "APMEX customers can pay using Bitcoin, Bitcoin Cash, Ethereum and Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "Save the Children (US)",
@@ -247,7 +272,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.savethechildren.org/us/ways-to-help/ways-to-give/ways-to-help/cryptocurrency-donation",
   "checked": "2026-12-01",
-  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Electronic Frontier Foundation",
@@ -256,7 +282,8 @@
   "how": "direct",
   "evidence": "https://www.eff.org/pages/other-ways-give-and-donor-support",
   "checked": "2026-12-01",
-  "note": "Dogecoin Address (donations sent straight to EFF's address)"
+  "note": "Dogecoin Address (donations sent straight to EFF's address)",
+  "added": "2026-12-01"
  },
  {
   "name": "Against Malaria Foundation",
@@ -266,7 +293,8 @@
   "processor": "BitPay",
   "evidence": "https://www.againstmalaria.com/donate_Crypto.aspx",
   "checked": "2026-12-01",
-  "note": "DOGE - Dogecoin"
+  "note": "DOGE - Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "Vultr",
@@ -276,7 +304,8 @@
   "processor": "BitPay",
   "evidence": "https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept",
   "checked": "2026-12-01",
-  "note": "Digital Currencies via BitPay: Bitcoin (BTC), Bitcoin Cash (BCH), Ethereum (ETH), Dogecoin (DOGE)"
+  "note": "Digital Currencies via BitPay: Bitcoin (BTC), Bitcoin Cash (BCH), Ethereum (ETH), Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Cardstorm",
@@ -285,7 +314,8 @@
   "how": "processor",
   "evidence": "https://cardstorm.io/",
   "checked": "2026-12-01",
-  "note": "including Bitcoin, Ethereum, USDC, USDT, Binance Pay, Litecoin, Dogecoin"
+  "note": "including Bitcoin, Ethereum, USDC, USDT, Binance Pay, Litecoin, Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "Coincards",
@@ -294,7 +324,8 @@
   "how": "processor",
   "evidence": "https://coincards.com/",
   "checked": "2026-12-01",
-  "note": "Use cryptocurrencies such as Bitcoin, Lightning Network, Litecoin, Dash, Dogecoin, Monero"
+  "note": "Use cryptocurrencies such as Bitcoin, Lightning Network, Litecoin, Dash, Dogecoin, Monero",
+  "added": "2026-12-01"
  },
  {
   "name": "Windscribe",
@@ -303,7 +334,8 @@
   "how": "processor",
   "evidence": "https://windscribe.com/knowledge-base/articles/which-cryptocurrencies-do-you-support",
   "checked": "2026-12-01",
-  "note": "supported cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "supported cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "AirVPN",
@@ -312,7 +344,8 @@
   "how": "direct",
   "evidence": "https://airvpn.org/buy/",
   "checked": "2026-12-01",
-  "note": "Cryptocurrencies: ... Doge ... Accepted directly through no intermediaries"
+  "note": "Cryptocurrencies: ... Doge ... Accepted directly through no intermediaries",
+  "added": "2026-12-01"
  },
  {
   "name": "Surfshark",
@@ -322,7 +355,8 @@
   "processor": "CoinGate",
   "evidence": "https://surfshark.com/vpn-with-bitcoin",
   "checked": "2026-12-01",
-  "note": "Surfshark supports the CoinGate platform ... Dogecoin | Doge"
+  "note": "Surfshark supports the CoinGate platform ... Dogecoin | Doge",
+  "added": "2026-12-01"
  },
  {
   "name": "Snel.com",
@@ -333,7 +367,8 @@
   "evidence": "https://www.snel.com/support/payments-with-cryptocurrencies/",
   "checked": "2026-12-01",
   "country": "NL",
-  "note": "Accepted coins ... DOGE: Dogecoin (not for domains, web hosting or Microsoft 365)"
+  "note": "Accepted coins ... DOGE: Dogecoin (not for domains, web hosting or Microsoft 365)",
+  "added": "2026-12-01"
  },
  {
   "name": "The Tor Project",
@@ -342,7 +377,8 @@
   "how": "direct",
   "evidence": "https://donate.torproject.org/cryptocurrency/",
   "checked": "2026-12-01",
-  "note": "Donate crypto: Wallet address ... Dogecoin"
+  "note": "Donate crypto: Wallet address ... Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "PureVPN",
@@ -352,7 +388,8 @@
   "processor": "CoinGate",
   "evidence": "https://www.purevpn.com/blog/how-to-buy-vpn-with-crypto-in-the-us-secure-private-effortless/",
   "checked": "2026-12-01",
-  "note": "You can use Bitcoin, Ethereum, Tether, Litecoin, Binance Coin, Dogecoin, and 25+ more coins through CoinGate"
+  "note": "You can use Bitcoin, Ethereum, Tether, Litecoin, Binance Coin, Dogecoin, and 25+ more coins through CoinGate",
+  "added": "2026-12-01"
  },
  {
   "name": "Thexyz",
@@ -362,7 +399,8 @@
   "processor": "BitPay",
   "evidence": "https://www.thexyz.com/account/knowledgebase/263/How-to-pay-your-invoice-with-Bitcoin-and-other-cryptocurrencies.html",
   "checked": "2026-12-01",
-  "note": "BitPay supports several cryptocurrencies, including ... Dogecoin (DOGE)"
+  "note": "BitPay supports several cryptocurrencies, including ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "easyDNS",
@@ -372,7 +410,8 @@
   "evidence": "https://kb.easydns.com/knowledge/invoice-payments-renewals/",
   "checked": "2026-12-01",
   "country": "CA",
-  "note": "accepted payment methods ... cryptocurrency (Bitcoin, Ethereum, Litecoin, Dogecoin)"
+  "note": "accepted payment methods ... cryptocurrency (Bitcoin, Ethereum, Litecoin, Dogecoin)",
+  "added": "2026-12-01"
  },
  {
   "name": "Swiss Bullion",
@@ -381,7 +420,8 @@
   "how": "direct",
   "evidence": "https://swissbullion.eu/en/dogecoin",
   "checked": "2026-12-01",
-  "note": "SwissBullion.eu accepts DOGE for gold, silver, platinum and palladium bars and coins"
+  "note": "SwissBullion.eu accepts DOGE for gold, silver, platinum and palladium bars and coins",
+  "added": "2026-12-01"
  },
  {
   "name": "Kinguin",
@@ -390,7 +430,8 @@
   "how": "direct",
   "evidence": "https://www.kinguin.net/news/announcements/127/dogecoin_integration",
   "checked": "2026-12-01",
-  "note": "customers can now use Dogecoin (DOGE) as a cryptocurrency payment option (announced 9 Oct 2023)"
+  "note": "customers can now use Dogecoin (DOGE) as a cryptocurrency payment option (announced 9 Oct 2023)",
+  "added": "2026-12-01"
  },
  {
   "name": "CoinGate Gift Cards",
@@ -399,7 +440,8 @@
   "how": "direct",
   "evidence": "https://coingate.com/gift-cards/articles/article/how-to-buy-gift-cards-with-dogecoin-doge",
   "checked": "2026-12-01",
-  "note": "CoinGate Gift Cards accepts DOGE at checkout"
+  "note": "CoinGate Gift Cards accepts DOGE at checkout",
+  "added": "2026-12-01"
  },
  {
   "name": "Cherry Servers",
@@ -409,7 +451,8 @@
   "processor": "CoinGate",
   "evidence": "https://www.cherryservers.com/knowledge/docs/usage-billing/payment-methods",
   "checked": "2026-12-01",
-  "note": "popular supported cryptocurrency payment options ... Dogecoin (DOGE)"
+  "note": "popular supported cryptocurrency payment options ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Hope For Paws",
@@ -419,7 +462,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.hopeforpaws.org/support_us/with/cryptocurrencies",
   "checked": "2026-12-01",
-  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Astteria",
@@ -429,7 +473,8 @@
   "processor": "BitPay",
   "evidence": "https://astteria.com/pages/buy-jewelry-with-crypto",
   "checked": "2026-12-01",
-  "note": "BitPay supports payments with cryptocurrencies including: ... Dogecoin (DOGE)"
+  "note": "BitPay supports payments with cryptocurrencies including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Cloudzy",
@@ -439,7 +484,8 @@
   "processor": "CoinPayments",
   "evidence": "https://cloudzy.com/kb/cloudzy-crypto-payment-confirmations/",
   "checked": "2026-12-01",
-  "note": "Select your preferred coin: BTC, LTC, DOGE, TRX, or USDT"
+  "note": "Select your preferred coin: BTC, LTC, DOGE, TRX, or USDT",
+  "added": "2026-12-01"
  },
  {
   "name": "Jura Watches",
@@ -450,7 +496,8 @@
   "evidence": "https://www.jurawatches.co.uk/pages/pay-with-dogecoin",
   "checked": "2026-12-01",
   "country": "GB",
-  "note": "Pay with Dogecoin, Bitcoin, Ethereum, Litecoin, USD Coin and many other digital tokens"
+  "note": "Pay with Dogecoin, Bitcoin, Ethereum, Litecoin, USD Coin and many other digital tokens",
+  "added": "2026-12-01"
  },
  {
   "name": "C W Sellors",
@@ -461,7 +508,8 @@
   "evidence": "https://cwsellors.co.uk/pages/how-to-spend-dogecoin",
   "checked": "2026-12-01",
   "country": "GB",
-  "note": "one of the first UK online watch and jewellery retailers to accept Dogecoin as a payment method"
+  "note": "one of the first UK online watch and jewellery retailers to accept Dogecoin as a payment method",
+  "added": "2026-12-01"
  },
  {
   "name": "The 1916 Company",
@@ -471,7 +519,8 @@
   "processor": "BitPay",
   "evidence": "https://www.the1916company.com/blog/bitpay-as-a-payment-option.html",
   "checked": "2026-12-01",
-  "note": "Through BitPay, we accept over 100 cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "Through BitPay, we accept over 100 cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "RedSwitches",
@@ -480,7 +529,8 @@
   "how": "processor",
   "evidence": "https://www.redswitches.com/buy-dedicated-servers-with-bitcoin/",
   "checked": "2026-12-01",
-  "note": "RedSwitches accepts BTC, ETH ... DOGE ... for dedicated servers"
+  "note": "RedSwitches accepts BTC, ETH ... DOGE ... for dedicated servers",
+  "added": "2026-12-01"
  },
  {
   "name": "OuiHeberg",
@@ -489,7 +539,8 @@
   "how": "processor",
   "evidence": "https://www.ouiheberg.com/en/service/buy-a-dedicated-server-with-bitcoin",
   "checked": "2026-12-01",
-  "note": "We accept more than 13 different cryptocurrencies ... Dogecoin"
+  "note": "We accept more than 13 different cryptocurrencies ... Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "IPRoyal",
@@ -498,17 +549,19 @@
   "how": "direct",
   "evidence": "https://iproyal.com/payment-options/",
   "checked": "2026-12-01",
-  "note": "Some of the popular coins we accept include: ... Dogecoin"
+  "note": "Some of the popular coins we accept include: ... Dogecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "AMC Theatres",
-  "category": "games",
+  "category": "tickets",
   "url": "https://www.amctheatres.com/",
   "how": "processor",
   "processor": "BitPay",
   "evidence": "https://www.amctheatres.com/pay-your-way",
   "checked": "2026-12-01",
-  "note": "Purchase tickets, food, and drinks with Bitcoin, Bitcoin Cash, Ethereum, Dogecoin, Litecoin"
+  "note": "Purchase tickets, food, and drinks with Bitcoin, Bitcoin Cash, Ethereum, Dogecoin, Litecoin",
+  "added": "2026-12-01"
  },
  {
   "name": "International Medical Corps",
@@ -518,7 +571,8 @@
   "processor": "The Giving Block",
   "evidence": "https://internationalmedicalcorps.org/get-involved/other-ways-to-give/donate-cryptocurrency/",
   "checked": "2026-12-01",
-  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Splash",
@@ -528,7 +582,8 @@
   "processor": "The Giving Block",
   "evidence": "https://splash.org/donate/crypto",
   "checked": "2026-12-01",
-  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Believe In Tomorrow Children's Foundation",
@@ -538,7 +593,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.believeintomorrow.org/crypto/",
   "checked": "2026-12-01",
-  "note": "Dogecoin (DOGE), Shiba Inu (SHIB)"
+  "note": "Dogecoin (DOGE), Shiba Inu (SHIB)",
+  "added": "2026-12-01"
  },
  {
   "name": "Love Justice International",
@@ -548,7 +604,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.lovejustice.ngo/donatecrypto",
   "checked": "2026-12-01",
-  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Da Vinci Science Center",
@@ -558,7 +615,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.davincisciencecenter.org/crypto/",
   "checked": "2026-12-01",
-  "note": "Which cryptocurrencies do you accept? ... Dogecoin (DOGE)"
+  "note": "Which cryptocurrencies do you accept? ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "The Seasteading Institute",
@@ -568,7 +626,8 @@
   "processor": "The Giving Block",
   "evidence": "https://www.seasteading.org/crypto/",
   "checked": "2026-12-01",
-  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "accepted cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "Lifting Hands International",
@@ -579,7 +638,8 @@
   "evidence": "https://www.lhi.org/donate-crypto",
   "checked": "2026-12-01",
   "country": "US",
-  "note": "Dogecoin (DOGE) among the cryptocurrencies accepted"
+  "note": "Dogecoin (DOGE) among the cryptocurrencies accepted",
+  "added": "2026-12-01"
  },
  {
   "name": "eGifter",
@@ -589,7 +649,8 @@
   "processor": "BitPay",
   "evidence": "https://www.egifter.com/en-ca/buy-gift-cards-with-dogecoin",
   "checked": "2026-12-01",
-  "note": "eGifter is pleased to announce that we now accept Dogecoin for most transactions on the web"
+  "note": "eGifter is pleased to announce that we now accept Dogecoin for most transactions on the web",
+  "added": "2026-12-01"
  },
  {
   "name": "Alternative Airlines",
@@ -599,7 +660,8 @@
   "evidence": "https://www.alternativeairlines.com/buy-flights-with-dogecoin",
   "checked": "2026-12-01",
   "country": "GB",
-  "note": "Yes. Dogecoin is now available to buy flights at Alternative Airlines."
+  "note": "Yes. Dogecoin is now available to buy flights at Alternative Airlines.",
+  "added": "2026-12-01"
  },
  {
   "name": "9Proxy",
@@ -609,7 +671,8 @@
   "processor": "CoinPayments",
   "evidence": "https://docs.9proxy.com/billing-and-payment/cryptocurrency",
   "checked": "2026-12-01",
-  "note": "supported cryptocurrencies ... Dogecoin (DOGE)"
+  "note": "supported cryptocurrencies ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
  },
  {
   "name": "ProxySocks5",
@@ -619,6 +682,352 @@
   "evidence": "https://proxysocks5.com/payment-methods/",
   "checked": "2026-12-01",
   "country": "RO",
-  "note": "Cryptocurrency payments ... Dogecoin (DOGE)"
+  "note": "Cryptocurrency payments ... Dogecoin (DOGE)",
+  "added": "2026-12-01"
+ },
+ {
+  "name": "Hawk Host",
+  "category": "internet",
+  "url": "https://www.hawkhost.com/",
+  "how": "processor",
+  "evidence": "https://www.hawkhost.com/Paymentmethod/dogecoin",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "All of our services can be paid for with Dogecoin."
+ },
+ {
+  "name": "Air & Space Forces Association",
+  "category": "charity",
+  "url": "https://www.afa.org/",
+  "how": "processor",
+  "evidence": "https://www.afa.org/cryptocurrency/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Accepted cryptocurrencies list includes Dogecoin (DOGE)"
+ },
+ {
+  "name": "Fisher House Foundation",
+  "category": "charity",
+  "url": "https://fisherhouse.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://fisherhouse.org/get-involved/ways-to-give/cryptocurrency/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "We accept gifts in Bitcoin (BTC), Ethereum (ETH), Dai (DAI), dogecoin (DOGE ..."
+ },
+ {
+  "name": "Every.org",
+  "category": "charity",
+  "url": "https://www.every.org/",
+  "how": "direct",
+  "evidence": "https://support.every.org/hc/en-us/articles/1500007829861-What-cryptocurrencies-does-Every-org-support-",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "As of 10/31/2026 we support the following tokens: ... DogeCoin (DOGE)"
+ },
+ {
+  "name": "HostEONS",
+  "category": "internet",
+  "url": "https://hosteons.com/",
+  "how": "processor",
+  "evidence": "https://blog.hosteons.com/tag/litecoin-vps",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Dogecoin (DOGE) – Fun and fast for everyday use."
+ },
+ {
+  "name": "University of Maryland (gift planning)",
+  "category": "charity",
+  "url": "https://giftplanning.umd.edu/",
+  "how": "processor",
+  "evidence": "https://giftplanning.umd.edu/cryptocurrency",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Accepted cryptocurrencies include Dogecoin (DOGE)"
+ },
+ {
+  "name": "No Kid Hungry",
+  "category": "charity",
+  "url": "https://www.nokidhungry.org/",
+  "how": "processor",
+  "evidence": "https://www.nokidhungry.org/crypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Which cryptocurrencies do you accept? ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Habitat for Humanity Australia",
+  "category": "charity",
+  "url": "https://habitat.org.au/",
+  "how": "processor",
+  "evidence": "https://habitat.org.au/donatecrypto/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "AU",
+  "note": "Accepted cryptocurrencies include Dogecoin (DOGE)"
+ },
+ {
+  "name": "PETA",
+  "category": "charity",
+  "url": "https://www.peta.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.peta.org/donate/donate-bitcoin-ether-and-other-cryptocurrencies-to-help-animals/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Through our partnership with The Giving Block, PETA is able to accept ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "North Shore Animal League America",
+  "category": "charity",
+  "url": "https://www.animalleague.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.animalleague.org/ways-to-give/donate-with-cryptocurrency/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "We accept the following cryptocurrencies: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Scottish SPCA",
+  "category": "charity",
+  "url": "https://scottishspca.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://scottishspca.org/?p=4795",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "GB",
+  "note": "We accept ... Bitcoin (BTC), Ethereum (ETH), and Dogecoin (DOGE)"
+ },
+ {
+  "name": "Amnesty International",
+  "category": "charity",
+  "url": "https://www.amnesty.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.amnesty.org/en/donate-crypto/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "FAQ: accepted cryptocurrencies include Dogecoin (DOGE)"
+ },
+ {
+  "name": "Hertz Foundation",
+  "category": "charity",
+  "url": "https://hertzfoundation.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://hertzfoundation.org/?p=25981",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "Accepted Cryptocurrencies: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Silver Gold Bull",
+  "category": "metals",
+  "url": "https://silvergoldbull.com/",
+  "how": "processor",
+  "processor": "BitPay",
+  "evidence": "https://silvergoldbull.com/payment",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "CA",
+  "note": "Cryptocurrency via BitPay. We accept the following cryptocurrencies: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Buy Silver Coins (buysilvercoins.eu)",
+  "category": "metals",
+  "url": "https://buysilvercoins.eu/",
+  "how": "processor",
+  "evidence": "https://buysilvercoins.eu/en/dogecoin",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "we're thrilled to offer you the option to purchase gold and silver bars and coins using Dogecoin"
+ },
+ {
+  "name": "Southern Connecticut State University",
+  "category": "education",
+  "url": "https://www.southernct.edu/",
+  "how": "processor",
+  "evidence": "https://www.southernct.edu/giving/crypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "We Accept the Following Cryptocurrencies: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Dynadot",
+  "category": "internet",
+  "url": "https://www.dynadot.com/",
+  "how": "processor",
+  "processor": "BitPay",
+  "evidence": "https://www.dynadot.com/community/blog/cryptocurrency-payments-announcement",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "BitPay supports leading coins, including: ... Dogecoin (DOGE) (13 Mar 2024)"
+ },
+ {
+  "name": "Save the Children UK",
+  "category": "charity",
+  "url": "https://www.savethechildren.org.uk/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.savethechildren.org.uk/donate-with-cryptocurrency",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "GB",
+  "note": "accepted cryptocurrencies include Dogecoin (DOGE)"
+ },
+ {
+  "name": "Variety – the Children's Charity (Australia)",
+  "category": "charity",
+  "url": "https://fundraise.variety.org.au/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://fundraise.variety.org.au/donatecrypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "AU",
+  "note": "FAQ: supported cryptocurrencies include Dogecoin (DOGE)"
+ },
+ {
+  "name": "UC Davis",
+  "category": "education",
+  "url": "https://giving.ucdavis.edu/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://giving.ucdavis.edu/ways-to-give/cryptocurrencies",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "Accepting more than 70 cryptocurrencies: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "University of Rochester",
+  "category": "education",
+  "url": "https://www.rochester.edu/",
+  "how": "processor",
+  "processor": "BitPay",
+  "evidence": "https://www.rochester.edu/advancement/how-to-give/cryptocurrency/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "cryptocurrencies supported by our third party processor BitPay: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "University of San Diego",
+  "category": "education",
+  "url": "https://www.sandiego.edu/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.sandiego.edu/giving/how-to-give/crypto.php",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "We currently accept more than 100 cryptocurrencies, including: ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Alzheimer's Association",
+  "category": "charity",
+  "url": "https://www.alz.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.alz.org/get-involved-now/other_ways_to_give/donate-cryptocurrency",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "You can give Bitcoin, Bitcoin Cash, Dogecoin, Ethereum and many other digital currencies."
+ },
+ {
+  "name": "Cure Cancer (Australia)",
+  "category": "charity",
+  "url": "https://www.curecancer.com.au/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://www.curecancer.com.au/ways-to-donate/donate-crypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "AU",
+  "note": "What cryptocurrency do you accept through The Giving Block? ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Marine Megafauna Foundation",
+  "category": "charity",
+  "url": "https://marinemegafauna.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://marinemegafauna.org/donate-with-crypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "note": "donate more than 100 cryptocurrencies, including ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "Rainforest Foundation US",
+  "category": "charity",
+  "url": "https://rainforestfoundation.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://rainforestfoundation.org/?p=14992",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "FAQ: accepted through The Giving Block widget: Dogecoin (DOGE)"
+ },
+ {
+  "name": "DomesticShelters.org",
+  "category": "charity",
+  "url": "https://www.domesticshelters.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://lb.domesticshelters.org/fundraisers/domesticshelters-org/donate/crypto",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "Which Cryptos Do We Accept? ... Dogecoin (DOGE)"
+ },
+ {
+  "name": "American Heart Association",
+  "category": "charity",
+  "url": "https://www.heart.org/",
+  "how": "processor",
+  "processor": "The Giving Block",
+  "evidence": "https://u1-cd-heart.sc.heart.org/en/get-involved/ways-to-give/cryptocurrency",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "accepted cryptocurrencies table: Dogecoin (DOGE)"
+ },
+ {
+  "name": "HOSTKEY",
+  "category": "internet",
+  "url": "https://hostkey.com/",
+  "how": "processor",
+  "evidence": "https://hostkey.com/about-us/payment-terms-and-methods/",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "NL",
+  "note": "We support Bitcoin (BTC), Bitcoin Cash (BCH), Ethereum (ETH), Wrapped Bitcoin (WBTC), Dogecoin (DOGE)"
+ },
+ {
+  "name": "Drexel University",
+  "category": "education",
+  "url": "https://drexel.edu/",
+  "how": "processor",
+  "evidence": "https://giving.drexel.edu/ways-to-give/other/crypto_donation",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "We accept a wide variety of cryptocurrencies, including Bitcoin, Dogecoin and Ethereum."
+ },
+ {
+  "name": "Hawaii Theatre Center",
+  "category": "charity",
+  "url": "https://www.hawaiitheatre.com/",
+  "how": "processor",
+  "evidence": "https://www.hawaiitheatre.com/?p=1725",
+  "checked": "2026-12-01",
+  "added": "2026-12-01",
+  "country": "US",
+  "note": "... Bitcoin Cash (BCH), Dogecoin (DOGE), Z-cash ..."
  }
 ]

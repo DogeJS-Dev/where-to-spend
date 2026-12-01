@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = resolve(here, '..');
 const lib = await import(resolve(pkg, 'dist/index.mjs'));
-const { buildDataset, decodeTopology, countryAt } = lib;
+const { buildDataset, decodeTopology, countryAt, placesCsv, onlineCsv } = lib;
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -93,5 +93,7 @@ await mkdir(outDir, { recursive: true });
 await writeFile(resolve(outDir, 'places.json'), JSON.stringify(places) + '\n');
 await writeFile(resolve(outDir, 'online.json'), JSON.stringify(onlineFile, null, 1) + '\n');
 await writeFile(resolve(outDir, 'world.json'), JSON.stringify(world) + '\n');
+await writeFile(resolve(outDir, 'places.csv'), placesCsv(places.places));
+await writeFile(resolve(outDir, 'online.csv'), onlineCsv(onlineFile.shops));
 await writeFile(resolve(pkg, 'data/build-report.json'), JSON.stringify({ ...summary, duplicates: report.duplicates, excludedIds: report.excluded }, null, 1) + '\n');
 console.error(`wrote ${places.places.length} places, ${onlineFile.shops.length} online shops to ${outDir}`);

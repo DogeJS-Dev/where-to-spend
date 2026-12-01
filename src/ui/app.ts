@@ -2,7 +2,9 @@
    chips, Near me, and a card for one place. All data is read from the two static JSON files. */
 import { ONLINE_CATEGORIES, PLACE_CATEGORIES, type OnlineFile, type OnlineShop, type Place, type PlacesFile } from '../schema.js';
 import { kindLabel, niceDate, t, type StringKey } from '../strings.js';
-import { byDistance, indexPlaces, indexShops, matches, placeFilter, prettyHours, type Indexed } from '../search.js';
+import { byDistance, indexPlaces, indexShops, matches, placeFilter, prettyHours, shopFilter, sortShops, type Indexed } from '../search.js';
+import { DEFAULT_STATE, parseHash, regionHint, toHash, type Tab, type ViewState } from '../state.js';
+import { numbers, recentlyAdded } from '../stats.js';
 import { directions, osmEdit, reportPlace, reportShop } from '../links.js';
 import { domainOf } from '../text.js';
 import { formatDistance } from '../geo.js';
@@ -18,18 +20,32 @@ export interface AppOptions {
   storage?: Storage | null;
   geolocation?: Geolocation | null;
   fetchJson?: (url: string) => Promise<unknown>;
+  clipboard?: Clipboard | null;
+  /** The browser's languages, for a local guess of the visitor's country (no request, no prompt). */
+  languages?: readonly string[];
+  /** Optional slots on the page, outside the app box. */
+  numbersEl?: HTMLElement | null;
+  embedEl?: HTMLElement | null;
 }
 
-type Tab = 'places' | 'online';
 const PAGE = 40;
+const ONLINE_PAGE = 48;
+const NEAR_KM = 100;
+/** The map opens first only when the visitor's country (a local guess from the browser's language) has at
+ *  least this many places with a door: a few shops far away in a big country are not "near". */
+const NEAR_MIN = 10;
 const STREETS_KEY = 'dogejs.map.streets';
 
 export class MapApp {
-  private tab: Tab = 'places';
-  private placeCat = 'all';
-  private shopCat = 'all';
-  private qPlaces = '';
-  private qShops = '';
+  private st: ViewState = { ...DEFAULT_STATE };
+  /** True once the visitor (or the address) chose a tab: the automatic choice never overrides it. */
+  private tabChosen = false;
+  private shopsLoaded = false;
+  private shopLimit = ONLINE_PAGE;
+  private catCounts = new Map<string, number>();
+  private get tab(): Tab { return this.st.tab; }
+  private get placeCat(): string { return this.st.pcat; }
+  private get qPlaces(): string { return this.st.pq; }
   private places: Indexed<Place>[] = [];
   private shops: Indexed<OnlineShop>[] = [];
   private placesFile: PlacesFile | null = null;
@@ -61,10 +77,22 @@ export class MapApp {
   private listFoot!: HTMLElement;
   private shopCount!: HTMLElement;
   private shopList!: HTMLUListElement;
+  private shopMore!: HTMLButtonElement;
+  private shopEmpty!: HTMLElement;
+  private howBtns = new Map<string, HTMLButtonElement>();
+  private viewBtns = new Map<string, HTMLButtonElement>();
+  private sortSel!: HTMLSelectElement;
+  private countrySel!: HTMLSelectElement;
+  private recent!: HTMLElement;
+  private recentList!: HTMLUListElement;
 
   constructor(private o: AppOptions) {}
 
   start(): void {
+    const first = parseHash(location.hash);
+    this.tabChosen = first.explicit;
+    if (!first.explicit) first.tab = 'online'; // until the places are in: most visitors have none nearby
+    this.st = first;
     this.build();
     const fetchJson = this.o.fetchJson ?? ((u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
     fetchJson(this.o.urls.places).then((d) => this.gotPlaces(d as PlacesFile)).catch(() => this.placesFailed());
@@ -73,7 +101,7 @@ export class MapApp {
       this.shopCount.classList.add('is-bad');
     });
     this.startMap(fetchJson);
-    this.fromHash();
+    this.setTab(this.st.tab, false, false);
     window.addEventListener('hashchange', () => this.fromHash());
   }
 
@@ -82,7 +110,7 @@ export class MapApp {
     const tabBtn = (tab: Tab, label: StringKey, ic: readonly string[]) => h('button', {
       type: 'button', role: 'tab', class: 'mp-tab', id: `mp-tab-${tab}`, 'aria-controls': `mp-panel-${tab}`,
       'aria-selected': tab === this.tab ? 'true' : 'false', tabindex: tab === this.tab ? '0' : '-1',
-      onclick: () => this.setTab(tab, true),
+      onclick: () => { this.tabChosen = true; this.setTab(tab, true); },
     }, icon(ic), h('span', {}, t(label)), h('span', { class: 'mp-tab-n', id: `mp-n-${tab}` }));
     this.tabs = { places: tabBtn('places', 'tab.places', ICONS.pin), online: tabBtn('online', 'tab.online', ICONS.globe) };
     const tablist = h('div', { class: 'mp-tabs', role: 'tablist', 'aria-label': t('tab.places') + ' / ' + t('tab.online') }, this.tabs.places, this.tabs.online);
@@ -90,22 +118,30 @@ export class MapApp {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
       e.preventDefault();
       const next: Tab = (e.key === 'Home' ? 'places' : e.key === 'End' ? 'online' : this.tab === 'places' ? 'online' : 'places');
+      this.tabChosen = true;
       this.setTab(next, true);
     });
 
     // places panel
     this.placeInput = h('input', { type: 'search', id: 'mp-q', class: 'mp-input', placeholder: t('search.placesHint'), autocomplete: 'off', enterkeyhint: 'search', spellcheck: 'false' });
-    this.placeInput.addEventListener('input', () => this.debounce(() => { this.qPlaces = this.placeInput.value; this.refilter(); }));
-    const placeForm = h('form', { class: 'mp-search', role: 'search', onsubmit: (e: Event) => { e.preventDefault(); this.qPlaces = this.placeInput.value; this.refilter(); if (this.view && this.qPlaces.trim()) this.view.fit(this.filtered); } },
+    this.placeInput.value = this.st.pq;
+    this.placeInput.addEventListener('input', () => this.debounce(() => { this.st.pq = this.placeInput.value; this.refilter(); this.writeHash(); }));
+    const placeForm = h('form', { class: 'mp-search', role: 'search', onsubmit: (e: Event) => { e.preventDefault(); this.st.pq = this.placeInput.value; this.refilter(); this.writeHash(); if (this.view && this.qPlaces.trim()) this.view.fit(this.filtered); } },
       h('label', { for: 'mp-q', class: 'mp-sr' }, t('search.places')), icon(ICONS.search, 'mp-ic mp-search-ic'), this.placeInput);
     this.nearBtn = h('button', { type: 'button', class: 'u-btn alt mp-near', onclick: () => this.nearMe() }, icon(ICONS.locate), h('span', {}, t('near.button')));
     this.nearMsg = h('p', { class: 'mp-msg', role: 'status', 'aria-live': 'polite' });
     const placeChips = h('div', { class: 'mp-chips', role: 'group', 'aria-label': t('chips.places') });
     for (const c of ['all', ...PLACE_CATEGORIES.filter((c) => c !== 'atm' && c !== 'other'), 'other', 'atm']) {
-      const b = h('button', { type: 'button', class: 'mp-chip mp-c-' + c, 'aria-pressed': c === this.placeCat ? 'true' : 'false', onclick: () => { this.placeCat = c; this.syncChips(); this.refilter(); } },
+      const b = h('button', { type: 'button', class: 'mp-chip mp-c-' + c, 'aria-pressed': c === this.placeCat ? 'true' : 'false', onclick: () => { this.st.pcat = c; this.syncChips(); this.refilter(); this.writeHash(); } },
         icon(ICONS[c as keyof typeof ICONS] ?? ICONS.all), h('span', {}, t(('cat.' + c) as StringKey)));
       this.placeChips.set(c, b); placeChips.append(b);
     }
+    this.countrySel = h('select', { id: 'mp-country', class: 'mp-input mp-select' }, h('option', { value: '' }, t('list.allCountries')));
+    this.countrySel.addEventListener('change', () => {
+      this.st.country = this.countrySel.value; this.refilter(); this.writeHash();
+      if (this.view && this.filtered.length) this.view.fit(this.filtered, 12);
+    });
+    const countryWrap = h('div', { class: 'mp-country', hidden: true }, h('label', { for: 'mp-country', class: 'mp-sr' }, t('list.country')), icon(ICONS.globe, 'mp-ic mp-search-ic'), this.countrySel);
     this.mapEl = h('div', { class: 'mp-map', id: 'mp-map' });
     this.mapNote = h('p', { class: 'mp-mapnote', role: 'status', hidden: true });
     this.hint = h('p', { class: 'mp-hint', hidden: true }, t('map.zoomHint'));
@@ -122,7 +158,7 @@ export class MapApp {
     this.listFoot = h('div', { class: 'mp-listfoot' });
     this.panels = {
       places: h('div', { class: 'mp-panel', role: 'tabpanel', id: 'mp-panel-places', 'aria-labelledby': 'mp-tab-places' },
-        h('div', { class: 'mp-tools' }, placeForm, this.nearBtn), this.nearMsg, placeChips,
+        h('div', { class: 'mp-tools' }, placeForm, countryWrap, this.nearBtn), this.nearMsg, placeChips,
         h('div', { class: 'mp-split' },
           h('div', { class: 'mp-mapwrap' }, this.mapEl, streets, this.hint, this.mapNote, this.card),
           h('div', { class: 'mp-side' }, this.count, this.list, this.more, this.listFoot))),
@@ -131,18 +167,49 @@ export class MapApp {
 
     // online panel
     this.shopInput = h('input', { type: 'search', id: 'mp-oq', class: 'mp-input', placeholder: t('search.onlineHint'), autocomplete: 'off', enterkeyhint: 'search', spellcheck: 'false' });
-    this.shopInput.addEventListener('input', () => this.debounce(() => { this.qShops = this.shopInput.value; this.renderShops(); }));
-    const shopForm = h('form', { class: 'mp-search', role: 'search', onsubmit: (e: Event) => { e.preventDefault(); this.qShops = this.shopInput.value; this.renderShops(); } },
+    this.shopInput.value = this.st.q;
+    const onlineChanged = () => { this.st.shop = undefined; this.shopLimit = ONLINE_PAGE; this.renderShops(); this.writeHash(); };
+    this.shopInput.addEventListener('input', () => this.debounce(() => { this.st.q = this.shopInput.value; onlineChanged(); }));
+    const shopForm = h('form', { class: 'mp-search', role: 'search', onsubmit: (e: Event) => { e.preventDefault(); this.st.q = this.shopInput.value; onlineChanged(); } },
       h('label', { for: 'mp-oq', class: 'mp-sr' }, t('search.online')), icon(ICONS.search, 'mp-ic mp-search-ic'), this.shopInput);
     const shopChips = h('div', { class: 'mp-chips', role: 'group', 'aria-label': t('chips.online') });
     for (const c of ['all', ...ONLINE_CATEGORIES]) {
-      const b = h('button', { type: 'button', class: 'mp-chip', 'aria-pressed': c === this.shopCat ? 'true' : 'false', onclick: () => { this.shopCat = c; this.syncChips(); this.renderShops(); } },
-        icon(ICONS[c as keyof typeof ICONS] ?? ICONS.all), h('span', {}, t(('ocat.' + c) as StringKey)));
+      const b = h('button', { type: 'button', class: 'mp-chip', 'aria-pressed': c === this.st.cat ? 'true' : 'false', hidden: c !== 'all', onclick: () => { this.st.cat = c; this.syncControls(); onlineChanged(); } },
+        icon(ICONS[c as keyof typeof ICONS] ?? ICONS.all), h('span', {}, t(('ocat.' + c) as StringKey)), h('span', { class: 'mp-chip-n' }));
       this.shopChips.set(c, b); shopChips.append(b);
     }
+    const howGroup = h('div', { class: 'mp-seg', role: 'group', 'aria-label': t('online.how') });
+    for (const [v, label] of [['all', 'online.howAll'], ['direct', 'online.howDirectShort'], ['processor', 'online.howProcessorShort']] as const) {
+      const b = h('button', { type: 'button', class: 'mp-seg-b', 'aria-pressed': this.st.how === v ? 'true' : 'false', onclick: () => { this.st.how = v; this.syncControls(); onlineChanged(); } }, t(label));
+      this.howBtns.set(v, b); howGroup.append(b);
+    }
+    this.sortSel = h('select', { id: 'mp-sort', class: 'mp-input mp-select sm' },
+      h('option', { value: 'az' }, t('online.sortAz')), h('option', { value: 'checked' }, t('online.sortChecked')), h('option', { value: 'added' }, t('online.sortAdded')));
+    this.sortSel.addEventListener('change', () => { this.st.sort = this.sortSel.value as ViewState['sort']; onlineChanged(); });
+    const viewGroup = h('div', { class: 'mp-seg mp-viewsw', role: 'group', 'aria-label': t('online.view') });
+    for (const [v, label, ic] of [['cards', 'online.viewCards', ICONS.cards], ['list', 'online.viewList', ICONS.rows]] as const) {
+      const b = h('button', { type: 'button', class: 'mp-seg-b', 'aria-pressed': this.st.view === v ? 'true' : 'false', onclick: () => { this.st.view = v; this.syncControls(); this.renderShops(); this.writeHash(); } }, icon(ic), h('span', {}, t(label)));
+      this.viewBtns.set(v, b); viewGroup.append(b);
+    }
+    const bar = h('div', { class: 'mp-bar' },
+      h('div', { class: 'mp-bar-g' }, h('span', { class: 'mp-bar-l', 'aria-hidden': 'true' }, t('online.how')), howGroup),
+      h('div', { class: 'mp-bar-g mp-bar-r' }, h('label', { for: 'mp-sort', class: 'mp-bar-l' }, t('online.sort')), this.sortSel, viewGroup));
+    this.recentList = h('ul', { class: 'mp-recent-l' });
+    this.recent = h('section', { class: 'mp-recent', 'aria-labelledby': 'mp-recent-h', hidden: true },
+      h('div', { class: 'mp-recent-top' }, h('h3', { id: 'mp-recent-h' }, icon(ICONS.spark), t('online.recent')),
+        h('button', { type: 'button', class: 'mp-textbtn', onclick: () => { this.st = { ...this.st, cat: 'all', how: 'all', q: '', sort: 'added' }; this.shopInput.value = ''; this.syncControls(); onlineChanged(); } }, t('online.recentAll'))),
+      this.recentList);
     this.shopCount = h('p', { class: 'mp-count', role: 'status', 'aria-live': 'polite' }, t('list.loading'));
     this.shopList = h('ul', { class: 'mp-shops', 'aria-label': t('tab.online') });
-    this.panels.online.append(h('div', { class: 'mp-tools' }, shopForm), shopChips, this.shopCount, this.shopList);
+    this.shopMore = h('button', { type: 'button', class: 'u-btn alt sm mp-more', hidden: true, onclick: () => { this.shopLimit += ONLINE_PAGE; this.renderShops(true); } });
+    const embedded = document.documentElement.classList.contains('mp-embed');
+    this.shopEmpty = h('div', { class: 'mp-empty', hidden: true },
+      h('p', { class: 'mp-empty-t' }, t('online.none')),
+      h('p', {}, t('online.noneHelp'), ' ', h('button', { type: 'button', class: 'mp-textbtn', onclick: () => { this.st = { ...this.st, cat: 'all', how: 'all', q: '' }; this.shopInput.value = ''; this.syncControls(); onlineChanged(); this.shopInput.focus(); } }, t('online.clear')), '.'),
+      h('p', {}, t('online.suggest'), ' ', h('a', { href: embedded ? this.o.pageUrl + '#add' : '#add', target: embedded ? '_top' : null }, t('list.addIt'))));
+    this.panels.online.append(h('div', { class: 'mp-tools' }, shopForm), shopChips, bar, this.recent,
+      h('div', { class: 'mp-shopbox' }, h('div', { class: 'mp-shophead' }, this.shopCount, h('p', { class: 'mp-honest' }, t('online.honest'))), this.shopEmpty, this.shopList, this.shopMore));
+    this.syncControls();
 
     this.o.root.replaceChildren(tablist, this.panels.places, this.panels.online);
     this.o.root.classList.add('is-ready');
@@ -153,13 +220,33 @@ export class MapApp {
     this.timer = setTimeout(fn, 140);
   }
 
-  private syncChips(): void {
-    for (const [c, b] of this.placeChips) b.setAttribute('aria-pressed', c === this.placeCat ? 'true' : 'false');
-    for (const [c, b] of this.shopChips) b.setAttribute('aria-pressed', c === this.shopCat ? 'true' : 'false');
+  private syncChips(): void { this.syncControls(); }
+
+  private syncControls(): void {
+    for (const [c, b] of this.placeChips) b.setAttribute('aria-pressed', c === this.st.pcat ? 'true' : 'false');
+    for (const [c, b] of this.shopChips) b.setAttribute('aria-pressed', c === this.st.cat ? 'true' : 'false');
+    for (const [v, b] of this.howBtns) b.setAttribute('aria-pressed', v === this.st.how ? 'true' : 'false');
+    for (const [v, b] of this.viewBtns) b.setAttribute('aria-pressed', v === this.st.view ? 'true' : 'false');
+    if (this.sortSel) this.sortSel.value = this.st.sort;
+    // on phones the chips scroll sideways: bring the chosen one into the row's view (row only, never the page)
+    for (const chips of [this.placeChips, this.shopChips]) {
+      const on = [...chips.values()].find((b) => b.getAttribute('aria-pressed') === 'true');
+      const row = on?.parentElement;
+      if (on && row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 24);
+    }
+    if (this.countrySel) this.countrySel.value = this.st.country;
+  }
+
+  /** Keep the address in step with what is shown, so the view can be shared (fragment only: never sent). */
+  private writeHash(): void {
+    const hash = toHash(this.st);
+    this.setHash(hash === '#places' ? '' : hash);
+    this.syncEmbed();
   }
 
   setTab(tab: Tab, focus = false, hash = true): void {
-    this.tab = tab;
+    this.st.tab = tab;
+    if (tab === 'online') { this.st.place = undefined; }
     for (const k of ['places', 'online'] as Tab[]) {
       this.tabs[k].setAttribute('aria-selected', k === tab ? 'true' : 'false');
       this.tabs[k].tabIndex = k === tab ? 0 : -1;
@@ -167,7 +254,8 @@ export class MapApp {
     }
     if (focus) this.tabs[tab].focus();
     if (tab === 'places') this.view?.invalidate();
-    if (hash) this.setHash(tab === 'online' ? '#online' : this.selected ? `#p=${this.selected.osm.type}/${this.selected.osm.id}` : '');
+    if (this.shopsLoaded || this.placesFile) this.syncControls();
+    if (hash) { this.st.shop = undefined; this.st.place = tab === 'places' && this.selected ? `${this.selected.osm.type}/${this.selected.osm.id}` : undefined; this.writeHash(); }
   }
 
   private setHash(hash: string): void {
@@ -175,15 +263,20 @@ export class MapApp {
   }
 
   private fromHash(): void {
-    const hsh = location.hash;
-    if (hsh === '#online') this.setTab('online', false, false);
-    else if (hsh === '#places') this.setTab('places', false, false);
-    else if (/^#p=(node|way|relation)\/\d+$/.test(hsh)) {
-      this.setTab('places', false, false);
-      const id = 'osm:' + hsh.slice(3);
-      const p = this.places.find((x) => x.item.id === id)?.item;
+    const next = parseHash(location.hash, this.st);
+    if (!next.explicit) return;
+    this.tabChosen = true;
+    const { explicit: _e, ...st } = next;
+    this.st = st;
+    this.shopInput.value = st.q; this.placeInput.value = st.pq;
+    this.syncControls();
+    this.setTab(st.tab, false, false);
+    if (this.placesFile) this.refilter();
+    if (st.place) {
+      const p = this.places.find((x) => x.item.id === 'osm:' + st.place)?.item;
       if (p) this.select(p, false);
-    }
+    } else if (st.shop) { if (this.shopsLoaded) this.showShop(st.shop); }
+    else this.renderShops();
   }
 
   /* ---------- data ---------- */
@@ -195,9 +288,28 @@ export class MapApp {
     this.o.root.querySelector('#mp-n-places')!.textContent = String(n);
     // a chip with nothing behind it is noise: hide it until the data has such places
     for (const [c, b] of this.placeChips) b.hidden = c !== 'all' && !this.places.some((x) => x.item.category === c);
+    // countries that have places, with how many (doors only, like "All")
+    const counts = new Map<string, { name: string; n: number }>();
+    for (const { item: p } of this.places) if (p.cc && p.country) { const e = counts.get(p.cc) ?? { name: p.country, n: 0 }; if (p.category !== 'atm') e.n++; counts.set(p.cc, e); }
+    const list = [...counts.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, 'en'));
+    this.countrySel.append(...list.map(([cc, e]) => h('option', { value: cc }, e.n ? `${e.name} (${e.n})` : e.name)));
+    this.countrySel.closest('.mp-country')?.toggleAttribute('hidden', list.length < 2);
+    if (this.st.country && (!counts.has(this.st.country) || list.length < 2)) this.st.country = '';
+    this.syncControls();
+    // first visit with no link: show the map when the visitor's country (from the browser's language, a guess
+    // made on this device) has ten or more places with a door; otherwise the online list, which works from anywhere
+    if (!this.tabChosen) {
+      const region = regionHint(this.o.languages);
+      const doors = region ? this.places.filter((x) => x.item.cc === region && x.item.category !== 'atm').length : 0;
+      if (doors >= NEAR_MIN) { this.st.country = ''; this.setTab('places', false, false); }
+    }
     this.refilter();
-    if (/^#p=/.test(location.hash)) this.fromHash();
-    else if (this.view) { const pl = this.places.map((x) => x.item).filter(placeFilter('all')); if (pl.length) this.view.fit(pl, 4); }
+    if (this.st.place) { const p = this.places.find((x) => x.item.id === 'osm:' + this.st.place)?.item; if (p) this.select(p, false); }
+    else if (this.view) {
+      const pl = this.filtered.length ? this.filtered : this.places.map((x) => x.item).filter(placeFilter('all'));
+      if (pl.length) this.view.fit(pl, this.st.country ? 12 : 4);
+    }
+    this.renderNumbers();
   }
 
   private placesFailed(): void {
@@ -206,10 +318,17 @@ export class MapApp {
   }
 
   private gotShops(d: OnlineFile): void {
-    if (!d || !Array.isArray(d.shops)) { this.shopCount.textContent = t('online.loadFailed'); return; }
-    this.shops = indexShops(d.shops, (c) => t(('ocat.' + c) as StringKey));
+    if (!d || !Array.isArray(d.shops)) { this.shopCount.textContent = t('online.loadFailed'); this.shopCount.classList.add('is-bad'); return; }
+    const known = (c: string) => (ONLINE_CATEGORIES as readonly string[]).includes(c);
+    this.shops = indexShops(d.shops, (c) => t((known(c) ? 'ocat.' + c : 'ocat.other') as StringKey));
+    this.catCounts.clear();
+    for (const { item } of this.shops) this.catCounts.set(item.category, (this.catCounts.get(item.category) ?? 0) + 1);
     this.o.root.querySelector('#mp-n-online')!.textContent = String(d.shops.length);
-    this.renderShops();
+    this.shopsLoaded = true;
+    this.renderRecent();
+    if (this.st.shop) this.showShop(this.st.shop); else this.renderShops();
+    this.syncControls();
+    this.renderNumbers();
   }
 
   private startMap(fetchJson: (u: string) => Promise<unknown>): void {
@@ -218,7 +337,7 @@ export class MapApp {
     try {
       this.view = new MapView(this.mapEl, L, this.o.tilesUrl, {
         onSelect: (p) => this.select(p, true),
-        onMove: () => { this.syncHint(); if (!this.qPlaces.trim()) { this.limit = PAGE; this.renderList(); } },
+        onMove: () => { this.syncHint(); if (!this.qPlaces.trim() && !this.st.country) { this.limit = PAGE; this.renderList(); } },
         onStreetsFailed: () => { this.streetsBox.checked = false; this.note(t('map.streetsFailed')); this.save(false); },
       });
     } catch { this.noMap(); return; }
@@ -259,7 +378,8 @@ export class MapApp {
   private refilter(): void {
     const keep = placeFilter(this.placeCat);
     const q = this.qPlaces.trim();
-    this.filtered = this.places.filter((x) => keep(x.item) && (!q || matches(x.hay, q))).map((x) => x.item);
+    const cc = this.st.country;
+    this.filtered = this.places.filter((x) => keep(x.item) && (!cc || x.item.cc === cc) && (!q || matches(x.hay, q))).map((x) => x.item);
     this.view?.setPlaces(this.filtered);
     this.limit = PAGE;
     this.renderList();
@@ -269,13 +389,14 @@ export class MapApp {
     if (!this.placesFile) return;
     const q = this.qPlaces.trim();
     let pool = this.filtered;
-    if (!q && this.view) { const b = this.view.bounds(); pool = pool.filter((p) => inBounds(p, b)); }
+    if (!q && !this.st.country && this.view) { const b = this.view.bounds(); pool = pool.filter((p) => inBounds(p, b)); }
     const from = this.you ?? (this.view ? this.view.center() : null);
     const sorted = from ? byDistance(pool, from.lat, from.lon) : pool.map((item) => ({ item, m: NaN }));
     const n = sorted.length;
     this.count.classList.remove('is-bad');
     this.count.textContent = q
       ? (n === 0 ? t('list.noneMatch', { q }) : n === 1 ? t('list.matchingOne', { q }) : t('list.matching', { n: n.toLocaleString('en'), q }))
+      : this.st.country && n > 0 ? t(n === 1 ? 'list.inCountryOne' : 'list.inCountry', { n: n.toLocaleString('en'), c: this.places.find((x) => x.item.cc === this.st.country)?.item.country ?? this.st.country })
       : n === 0 ? t('list.none') : this.you ? t('list.nearest', { n: n.toLocaleString('en') }) : n === 1 ? t('list.inViewOne') : t('list.inView', { n: n.toLocaleString('en') });
     const first = this.list.children.length;
     if (!keepFocus) this.list.replaceChildren();
@@ -310,11 +431,12 @@ export class MapApp {
       const shift: [number, number] = !over ? [0, 0] : c.width < wrap.width * 0.7 ? [Math.round((c.right - wrap.left) / 2), 0] : [0, -Math.round(Math.min(c.height, wrap.height * 0.6) / 2)];
       this.view.show(p, shift);
     }
-    this.setHash(`#p=${p.osm.type}/${p.osm.id}`);
+    this.st.place = `${p.osm.type}/${p.osm.id}`; this.st.shop = undefined;
+    this.writeHash();
     if (fromUser) {
       const head = this.card.querySelector<HTMLElement>('h3');
       const wrap = this.card.closest('.mp-mapwrap') as HTMLElement | null;
-      if (wrap && wrap.getBoundingClientRect().top < 0) wrap.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      if (wrap && wrap.getBoundingClientRect().top < 0) wrap.scrollIntoView?.({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
       head?.focus({ preventScroll: true });
     }
   }
@@ -324,7 +446,8 @@ export class MapApp {
     this.selected = null;
     this.view?.unselect();
     for (const b of this.list.querySelectorAll('.mp-item.is-on')) b.classList.remove('is-on');
-    this.setHash('');
+    this.st.place = undefined;
+    this.writeHash();
     const back = this.returnFocus && this.returnFocus.isConnected ? this.returnFocus : this.list.querySelector<HTMLElement>('.mp-item');
     back?.focus();
   }
@@ -350,7 +473,8 @@ export class MapApp {
       h('p', { class: 'mp-card-src' }, t('card.source', { tag: p.tag + '=yes' }), ' ', p.checked ? t('card.checked', { date: niceDate(p.checked) }) : t('card.notChecked')),
       h('p', { class: 'mp-card-act' },
         h('a', { href: reportPlace(p, this.o.pageUrl), rel: 'noopener', target: '_blank' }, icon(ICONS.flag), t('card.report')),
-        h('a', { href: osmEdit(p), rel: 'noopener', target: '_blank' }, t('card.edit'))),
+        h('a', { href: osmEdit(p), rel: 'noopener', target: '_blank' }, t('card.edit')),
+        h('button', { type: 'button', class: 'mp-textbtn mp-copy', onclick: (e: Event) => this.copyLink(`#p=${p.osm.type}/${p.osm.id}`, e.currentTarget as HTMLElement) }, icon(ICONS.link), h('span', {}, t('card.copyLink')))),
     );
     this.card.setAttribute('aria-labelledby', 'mp-card-h');
     this.card.hidden = false;
@@ -366,8 +490,15 @@ export class MapApp {
       this.nearBtn.disabled = false;
       this.you = { lat: pos.coords.latitude, lon: pos.coords.longitude };
       this.nearMsg.textContent = t('near.done');
+      if (this.st.country) { this.st.country = ''; this.syncControls(); this.refilter(); this.writeHash(); }
       if (this.view) this.view.showYou(this.you.lat, this.you.lon); // moving the map re-lists, nearest first
       this.renderList();
+      const doors = this.places.map((x) => x.item).filter((p) => p.category !== 'atm');
+      const nearest = doors.length ? byDistance(doors, this.you.lat, this.you.lon)[0]!.m : Infinity;
+      if (nearest > NEAR_KM * 1000) {
+        this.nearMsg.replaceChildren(t('list.nearNone', { km: NEAR_KM }), ' ',
+          h('button', { type: 'button', class: 'mp-textbtn', onclick: () => { this.tabChosen = true; this.setTab('online', true); } }, t('list.goOnline')));
+      }
     }, (err) => {
       this.nearBtn.disabled = false;
       this.nearMsg.textContent = err && err.code === 1 ? t('near.denied') : t('near.failed');
@@ -375,24 +506,126 @@ export class MapApp {
   }
 
   /* ---------- online ---------- */
-  private renderShops(): void {
-    const q = this.qShops.trim();
-    const rows = this.shops.filter((x) => (this.shopCat === 'all' || x.item.category === this.shopCat) && (!q || matches(x.hay, q))).map((x) => x.item);
+  private shopRows(): { item: OnlineShop; i: number }[] {
+    const keep = shopFilter(this.st.cat, this.st.how, this.st.q);
+    return sortShops(this.shops.map((x, i) => ({ x, i })).filter(({ x }) => keep(x)).map(({ x, i }) => ({ item: x.item, i })), this.st.sort);
+  }
+
+  private renderShops(keepFocus = false): void {
+    if (!this.shopsLoaded) return;
+    const rows = this.shopRows();
     const total = this.shops.length;
+    this.shopCount.classList.remove('is-bad');
     this.shopCount.textContent = rows.length === total ? t('online.count', { n: total }) : t('online.countFiltered', { n: rows.length, total });
-    this.shopList.replaceChildren(...rows.map((s) => this.shopItem(s)));
-    if (!rows.length) this.shopList.append(h('li', { class: 'mp-empty' }, t('online.none')));
+    const first = keepFocus ? this.shopList.children.length : 0;
+    if (!keepFocus) this.shopList.replaceChildren();
+    for (const r of rows.slice(first, this.shopLimit)) this.shopList.append(this.shopItem(r.item));
+    this.shopList.classList.toggle('is-list', this.st.view === 'list');
+    const left = rows.length - Math.min(rows.length, this.shopLimit);
+    this.shopMore.hidden = left <= 0;
+    this.shopMore.textContent = t('online.more', { n: Math.min(left, ONLINE_PAGE) });
+    if (keepFocus) (this.shopList.children[first]?.querySelector('a, button') as HTMLElement | null)?.focus();
+    this.shopEmpty.hidden = rows.length > 0;
+    for (const [c, b] of this.shopChips) {
+      const n = c === 'all' ? total : this.catCounts.get(c) ?? 0;
+      b.hidden = c !== 'all' && n === 0 && c !== this.st.cat;
+      const badge = b.querySelector('.mp-chip-n');
+      if (badge) badge.textContent = String(n);
+    }
+    this.syncEmbed();
   }
 
   private shopItem(s: OnlineShop): HTMLLIElement {
     const how = s.how === 'direct' ? t('online.howDirect') : s.processor ? t('online.howProcessorNamed', { p: s.processor }) : t('online.howProcessor');
-    return h('li', { class: 'mp-shop' },
-      h('div', { class: 'mp-shop-h' }, h('span', { class: 'mp-dot mp-o-' + s.category }, icon(ICONS[s.category])),
-        h('div', {}, h('h3', {}, s.name), h('p', { class: 'mp-shop-k' }, t(('ocat.' + s.category) as StringKey), ' · ', domainOf(s.url) ?? ''))),
+    const dom = domainOf(s.url) ?? '';
+    const catLabel = (ONLINE_CATEGORIES as readonly string[]).includes(s.category) ? t(('ocat.' + s.category) as StringKey) : t('ocat.other');
+    const ic = ICONS[s.category as keyof typeof ICONS] ?? ICONS.other;
+    const copy = h('button', { type: 'button', class: 'mp-textbtn mp-copy', 'aria-label': t('online.copyLink') + ': ' + s.name, onclick: (e: Event) => this.copyLink('#s=' + dom, e.currentTarget as HTMLElement) }, icon(ICONS.link), h('span', {}, t('online.copyLink')));
+    return h('li', { class: 'mp-shop' + (s.stale ? ' is-stale' : '') + (this.st.shop === dom ? ' is-on' : ''), id: 'shop-' + dom.replace(/[^a-z0-9]+/g, '-'), 'data-id': s.id },
+      h('div', { class: 'mp-shop-h' }, h('span', { class: 'mp-dot mp-o-' + s.category }, icon(ic)),
+        h('div', {}, h('h3', {}, s.name), h('p', { class: 'mp-shop-k' }, catLabel, ' · ', dom))),
       h('p', { class: 'mp-shop-how' }, icon(ICONS.check), how),
+      s.stale ? h('p', { class: 'mp-shop-stale' }, icon(ICONS.warn), t('online.stale', { date: niceDate(s.stale) })) : null,
       h('p', { class: 'mp-shop-src' }, t('online.checked', { date: niceDate(s.checked) }), ' ', h('a', { href: s.evidence, rel: 'noopener nofollow', target: '_blank' }, t('online.evidence'))),
       h('div', { class: 'mp-shop-act' },
         h('a', { class: 'u-btn sm', href: s.url, rel: 'noopener nofollow', target: '_blank', 'aria-label': t('online.visitLabel', { name: s.name }) }, t('online.visit'), icon(ICONS.out)),
+        copy,
         h('a', { class: 'mp-report', href: reportShop(s, this.o.pageUrl), rel: 'noopener', target: '_blank' }, t('card.report'))));
   }
+
+  private renderRecent(): void {
+    const recent = recentlyAdded(this.shops.map((x) => x.item), 8);
+    this.recent.hidden = recent.length === 0;
+    this.recentList.replaceChildren(...recent.map((s) => {
+      const dom = domainOf(s.url) ?? '';
+      const ic = ICONS[s.category as keyof typeof ICONS] ?? ICONS.other;
+      return h('li', {}, h('button', { type: 'button', class: 'mp-recent-i', onclick: () => this.showShop(dom) },
+        h('span', { class: 'mp-dot sm mp-o-' + s.category }, icon(ic)), h('span', { class: 'mp-recent-n' }, s.name)));
+    }));
+  }
+
+  /** Open one shop: clear the filters so it is in the list, then scroll to it and mark it. */
+  showShop(dom: string): void {
+    const found = this.shops.find((x) => domainOf(x.item.url) === dom);
+    if (!found) return;
+    this.st = { ...this.st, tab: 'online', cat: 'all', how: 'all', q: '', shop: dom };
+    this.shopInput.value = '';
+    this.syncControls();
+    const rows = this.shopRows();
+    const at = rows.findIndex((r) => r.item === found.item);
+    this.shopLimit = Math.max(ONLINE_PAGE, Math.ceil((at + 1) / ONLINE_PAGE) * ONLINE_PAGE);
+    this.renderShops();
+    this.setTab('online', false, false);
+    this.writeHash();
+    const el = Array.from(this.shopList.querySelectorAll<HTMLElement>('[data-id]')).find((e) => e.dataset['id'] === found.item.id);
+    if (el) {
+      el.scrollIntoView?.({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      (el.querySelector('h3') as HTMLElement | null)?.setAttribute('tabindex', '-1');
+      (el.querySelector('h3') as HTMLElement | null)?.focus({ preventScroll: true });
+    }
+  }
+
+  private copyLink(hash: string, btn: HTMLElement | null): void {
+    const url = this.o.pageUrl + hash;
+    const label = btn?.querySelector('span');
+    const done = () => { if (label) { const was = label.textContent; label.textContent = t('online.linkCopied'); setTimeout(() => { label.textContent = was; }, 2000); } };
+    const cb = this.o.clipboard;
+    (cb ? cb.writeText(url) : Promise.reject(new Error('no clipboard'))).then(done, () => { try { window.prompt(t('online.copyLink'), url); } catch { /* no dialogs */ } });
+  }
+
+  /* ---------- numbers and embed (outside the app box, if the page has the slots) ---------- */
+  private renderNumbers(): void {
+    const box = this.o.numbersEl;
+    if (!box || !this.placesFile || !this.shopsLoaded) return;
+    const n = numbers(this.places.map((x) => x.item), this.shops.map((x) => x.item));
+    // width through the CSS object model: a style="" attribute would be refused by the page's CSP
+    const fill = (f: number) => { const el = h('span'); el.style.width = Math.max(4, Math.round(f * 100)) + '%'; return el; };
+    const bar = (label: string, v: number, max: number, onclick?: () => void) => h('li', {},
+      onclick ? h('button', { type: 'button', class: 'mp-num-l', onclick }, label) : h('span', { class: 'mp-num-l' }, label),
+      h('span', { class: 'mp-num-bar', 'aria-hidden': 'true' }, fill(v / max)),
+      h('span', { class: 'mp-num-v' }, String(v)));
+    const cmax = n.onlineCategories[0]?.[1] ?? 1;
+    const pmax = n.placeCountries[0]?.[1] ?? 1;
+    box.replaceChildren(
+      h('p', { class: 'mp-num-lead' }, t('num.online', { n: n.online, d: n.onlineDirect }), h('br'), t('num.places', { n: n.places, c: n.placeCountries.length, a: n.atms })),
+      h('div', { class: 'mp-num-cols' },
+        h('div', {}, h('h3', {}, t('num.byCategory')), h('ul', { class: 'mp-num' }, ...n.onlineCategories.map(([c, v]) => bar((ONLINE_CATEGORIES as readonly string[]).includes(c) ? t(('ocat.' + c) as StringKey) : c, v, cmax, () => this.jumpOnline(c))))),
+        h('div', {}, h('h3', {}, t('num.byCountry')), h('ul', { class: 'mp-num' }, ...n.placeCountries.map(([c, v]) => bar(c, v, pmax))))));
+  }
+
+  private jumpOnline(cat: string): void {
+    this.st = { ...this.st, tab: 'online', cat, shop: undefined, place: undefined };
+    this.shopLimit = ONLINE_PAGE;
+    this.syncControls(); this.renderShops(); this.setTab('online', false, false); this.writeHash();
+    this.o.root.scrollIntoView?.({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  private syncEmbed(): void {
+    const code = this.o.embedEl;
+    if (!code) return;
+    const hash = toHash({ ...this.st, shop: undefined, place: undefined });
+    const src = this.o.pageUrl + '?embed' + (hash === '#places' ? '' : hash);
+    code.textContent = `<iframe src="${src}" title="Where to spend Dogecoin"\n        width="100%" height="760" style="border:0" loading="lazy"\n        allow="geolocation"></iframe>`;
+  }
 }
+

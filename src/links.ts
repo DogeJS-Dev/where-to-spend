@@ -83,6 +83,7 @@ export function submissionEntry(s: Submission, today: string): string {
   if (s.how === 'processor' && s.processor.trim()) e.processor = s.processor.trim();
   e.evidence = s.evidence.trim();
   e.checked = today;
+  e.added = today;
   return JSON.stringify(e, null, 2);
 }
 

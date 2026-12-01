@@ -16,11 +16,11 @@ const fixture = (n = 60) => JSON.stringify({
 describe('fetch-osm', () => {
   it('query: all four keys, tags and centre only, long timeout', () => {
     const q = buildQuery(900);
-    for (const k of ['currency:DOGE', 'currency:XDG', 'payment:dogecoin', 'payment:doge']) expect(q).toContain(`nwr["${k}"~"^(yes|only)$"]`);
+    for (const k of ["currency:DOGE", "currency:XDG", "payment:dogecoin", "payment:doge"]) expect(q).toContain(`nwr["${k}"~"^(yes|only)$",i]`);
     expect(q).toContain('[timeout:900]');
     expect(q).toContain('out tags center');
     expect(q).not.toContain('meta');
-    expect(userAgent()).toMatch(/^DogeJS-WhereToSpend\/0\.1\.0 \(\+https:\/\/dogejs\.com\/map\/;/);
+    expect(userAgent()).toMatch(/^DogeJS-WhereToSpend\/0\.2\.0 \(\+https:\/\/dogejs\.com\/map\/;/);
     expect(ENDPOINTS[0]).toBe('https://overpass-api.de/api/interpreter');
   });
   it('answers: busy, broken, incomplete, fine', () => {

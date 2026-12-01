@@ -313,5 +313,467 @@
   "url": "https://intercom.help/proxiware-llc/en/articles/7126863-accepted-payment-methods",
   "reason": "Bitcoin, Ethereum, USDT, and others; Dogecoin not named",
   "checked": "2026-12-01"
+ },
+ {
+  "name": "Gucci",
+  "verdict": "unreachable",
+  "url": "https://www.gucci.com/",
+  "reason": "site blocks automated reading; could not check its own page",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Hublot",
+  "verdict": "unreachable",
+  "url": "https://www.hublot.com/",
+  "reason": "crypto page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "PacSun",
+  "verdict": "unreachable",
+  "url": "https://www.pacsun.com/",
+  "reason": "crypto page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Wrist Aficionado",
+  "verdict": "unreachable",
+  "url": "https://www.wristaficionado.com/",
+  "reason": "site could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "UltaHost",
+  "verdict": "reject",
+  "url": "https://ultahost.com/",
+  "reason": "home page names no Dogecoin (Bitcoin only as display currency)",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Crypto Emporium",
+  "verdict": "unreachable",
+  "url": "https://cryptoemporium.eu/",
+  "reason": "site could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "FlokiNET",
+  "verdict": "reject",
+  "url": "https://flokinet.is/",
+  "reason": "We Accept list: Bitcoin, Litecoin, Ethereum, Monero, DASH; no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Destinia",
+  "verdict": "unreachable",
+  "url": "https://www.destinia.com/",
+  "reason": "site could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Le VPN",
+  "verdict": "reject",
+  "url": "https://le-vpn.com/",
+  "reason": "mentions Bitcoin and crypto but not Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "AdGuard VPN",
+  "verdict": "reject",
+  "url": "https://adguard-vpn.com/en/blog/crypto-payments.html",
+  "reason": "accepts Bitcoin, Ethereum, Litecoin, Tether; no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Airhub eSIM",
+  "verdict": "reject",
+  "url": "https://www.airhubapp.com/blogs/buy-esim-with-crypto",
+  "reason": "BTC, ETH, USDT, USDC only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "MobiMatter",
+  "verdict": "reject",
+  "url": "https://mobimatter.com/blog/buy-esim-with-crypto-on-mobimatter",
+  "reason": "Bitcoin, USDC, USDT, Ethereum, Binance Pay; no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BitJoy",
+  "verdict": "reject",
+  "url": "https://thebitjoy.com/",
+  "reason": "BTC, ETH, USDT only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "CactusVPN",
+  "verdict": "reject",
+  "url": "https://www.cactusvpn.com/news/new-cryptocurrencies-payment-method",
+  "reason": "2017 post; names other altcoins, not Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "CyberGhost VPN",
+  "verdict": "reject",
+  "url": "https://www.cyberghostvpn.com/features/crypto-vpn",
+  "reason": "page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "NordVPN",
+  "verdict": "unreachable",
+  "url": "https://support.nordvpn.com/",
+  "reason": "help pages could not be fetched; its listing on processor sites is a lead only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Operation Homefront",
+  "verdict": "reject",
+  "url": "https://operationhomefront.org/donate-cryptocurrency/",
+  "reason": "The Giving Block portal; page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Wounded Warrior Project",
+  "verdict": "reject",
+  "url": "https://www.woundedwarriorproject.org/donate/cryptocurrency",
+  "reason": "BitPay; page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "St. Jude Children's Research Hospital",
+  "verdict": "reject",
+  "url": "https://www.stjude.org/donate/crypto.html",
+  "reason": "BTC, BCH, ETH and other cryptocurrencies; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Habitat for Humanity International",
+  "verdict": "reject",
+  "url": "https://www.habitat.org/support/cryptocurrency-donations",
+  "reason": "bitcoins and other cryptocurrencies; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Humane World for Animals",
+  "verdict": "reject",
+  "url": "https://www.humaneworld.org/en/ways-to-give/donate-crypto",
+  "reason": "BTC, ETH and other supported cryptocurrencies (list on The Giving Block's site only)",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BC SPCA",
+  "verdict": "reject",
+  "url": "https://spca.bc.ca/",
+  "reason": "crypto donation service paused; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "PAWS Chicago",
+  "verdict": "unreachable",
+  "url": "https://www.pawschicago.org/",
+  "reason": "crypto page could not be fetched (2021 news only)",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "UNICEF USA",
+  "verdict": "unreachable",
+  "url": "https://www.unicefusa.org/",
+  "reason": "crypto page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "American Red Cross",
+  "verdict": "unreachable",
+  "url": "https://www.redcross.org/",
+  "reason": "crypto page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Best Friends Animal Society",
+  "verdict": "unreachable",
+  "url": "https://bestfriends.org/",
+  "reason": "crypto page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Trezor Shop",
+  "verdict": "reject",
+  "url": "https://trezor.io/support/logistics/orders-payments/crypto-payments-on-the-trezor-shop",
+  "reason": "crypto payment help page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "SD Bullion",
+  "verdict": "reject",
+  "url": "https://sdbullion.com/payment-pricing",
+  "reason": "payment page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BGASC",
+  "verdict": "reject",
+  "url": "https://www.bgasc.com/",
+  "reason": "accepts \"Crypto\" without naming Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Kitco",
+  "verdict": "reject",
+  "url": "https://www.kitco.com/news/tag/doge-payments",
+  "reason": "a news tag page; no statement that Kitco takes Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Bullion Exchanges",
+  "verdict": "reject",
+  "url": "https://bullionexchanges.com/blog/2021-buy-gold-with-crypto-bullion-exchanges",
+  "reason": "only an April 2021 post; too old to rely on",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Wyler (car dealer)",
+  "verdict": "reject",
+  "url": "https://wyler.com/buy-a-car-with-crypto.htm",
+  "reason": "crypto page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "WEHI",
+  "verdict": "reject",
+  "url": "https://www.wehi.edu.au/support-us/donate-cryptocurrency/",
+  "reason": "The Giving Block; the page itself names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Alex's Lemonade Stand Foundation",
+  "verdict": "reject",
+  "url": "https://alexslemonade.org/donate-cryptocurrency",
+  "reason": "cryptocurrency in general; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Alzheimer Forschung Initiative",
+  "verdict": "reject",
+  "url": "https://www.alzheimer-forschung.de/spenden-stiften/spenden/donate-with-crypto/",
+  "reason": "Bitcoin and Ethereum only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Oceanic Society",
+  "verdict": "reject",
+  "url": "https://www.oceanicsociety.org/donate/donate-cryptocurrency/",
+  "reason": "more than 100 cryptocurrencies including Bitcoin and Ethereum; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Save the Children Australia",
+  "verdict": "reject",
+  "url": "https://www.savethechildren.org.au/donate/more-ways-to-give/donate-cryptocurrency-to-save-the-children",
+  "reason": "Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Global Fund for Children",
+  "verdict": "reject",
+  "url": "https://globalfundforchildren.org/news/gfc-now-accepts-crypto-donations/",
+  "reason": "only an October 2021 announcement names Dogecoin; too old",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Save the Children International",
+  "verdict": "reject",
+  "url": "https://www.savethechildren.net/donate/donate-cryptocurrency",
+  "reason": "other types of cryptocurrency; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "MonoVM",
+  "verdict": "reject",
+  "url": "https://monovm.com/payment-guide/",
+  "reason": "Bitcoin, Ethereum, USDT; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "AltusHost",
+  "verdict": "reject",
+  "url": "https://altushost.com/payment-methods/",
+  "reason": "payment methods list no cryptocurrency",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "XetHost",
+  "verdict": "reject",
+  "url": "https://xethost.com/",
+  "reason": "Dogecoin only as a logo image among 50+ coins; never named in text",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "HostStage",
+  "verdict": "reject",
+  "url": "https://host-stage.net/",
+  "reason": "Bitcoins, Etherum, Ripple; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Virtono",
+  "verdict": "reject",
+  "url": "https://virtono.com/",
+  "reason": "no cryptocurrency named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Wayland Games",
+  "verdict": "reject",
+  "url": "https://www.waylandgames.co.uk/",
+  "reason": "no cryptocurrency named on its site",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Eldorado.gg",
+  "verdict": "reject",
+  "url": "https://www.eldorado.gg/",
+  "reason": "Bitcoin icon only; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BrandBucket",
+  "verdict": "reject",
+  "url": "https://www.brandbucket.com/faq",
+  "reason": "Bitcoin only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "FrootVPN",
+  "verdict": "reject",
+  "url": "https://www.frootvpn.com/",
+  "reason": "names no cryptocurrency",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Internxt",
+  "verdict": "reject",
+  "url": "https://help.internxt.com/en/articles/12000408-can-i-pay-for-an-internxt-plan-with-cryptocurrency",
+  "reason": "nine accepted coins listed; Dogecoin not among them",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Cryptorefills",
+  "verdict": "reject",
+  "url": "https://www.cryptorefills.com/en/faq",
+  "reason": "100+ cryptocurrencies; Dogecoin not named on the page we could read",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Bidali",
+  "verdict": "reject",
+  "url": "https://www.bidali.com/",
+  "reason": "now pays with digital dollars; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "ShopinBit",
+  "verdict": "reject",
+  "url": "https://shopinbit.com/payment-shipping/",
+  "reason": "BTC, XMR, USDT; other coins swapped through a third party; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "hide.me",
+  "verdict": "unreachable",
+  "url": "https://hide.me/",
+  "reason": "site blocks automated reading",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Ivacy VPN",
+  "verdict": "unreachable",
+  "url": "https://www.ivacy.com/",
+  "reason": "payment page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "TorGuard",
+  "verdict": "unreachable",
+  "url": "https://torguard.net/",
+  "reason": "site could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Newegg (re-check)",
+  "verdict": "reject",
+  "url": "https://www.newegg.com/",
+  "reason": "2021 news only; its own pages name no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Overstock",
+  "verdict": "reject",
+  "url": "https://www.overstock.com/",
+  "reason": "no cryptocurrency named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Dallas Mavericks (re-check)",
+  "verdict": "reject",
+  "url": "https://www.nba.com/mavs/dogecoin",
+  "reason": "only an undated 2021 announcement title; no current checkout or help page names Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Caltech",
+  "verdict": "reject",
+  "url": "https://giving.caltech.edu/ways-to-give-caltech/make-an-outright-gift/gifts-of-cryptocurrency",
+  "reason": "more than 50 cryptocurrencies incl. BTC, ETH; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Ohio State University",
+  "verdict": "reject",
+  "url": "https://www.osu.edu/giving/cryptocurrency-procedures",
+  "reason": "cryptocurrency in general; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "University of Oregon Foundation",
+  "verdict": "reject",
+  "url": "https://giving.uoregon.edu/how-to-give/cryptocurrency",
+  "reason": "BTC, ETH and others in a dropdown; Dogecoin not named in text",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Colorado Public Radio",
+  "verdict": "reject",
+  "url": "https://cpr.org/support/donate-crypto",
+  "reason": "over 20 cryptocurrencies; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Adrienne Arsht Center",
+  "verdict": "reject",
+  "url": "https://www.arshtcenter.org/support/donate-with-cryptocurrency",
+  "reason": "no coin named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "KCRW",
+  "verdict": "reject",
+  "url": "https://www.kcrw.com/pages/donate-crypto",
+  "reason": "Bitcoin and Ethereum named; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Freedom of the Press Foundation",
+  "verdict": "reject",
+  "url": "https://freedom.press/donate/cryptocurrency/",
+  "reason": "BTC, ETH, LTC, XMR, ZEC, XLM; no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Count Basie Center for the Arts",
+  "verdict": "reject",
+  "url": "https://thebasie.org/?p=16081",
+  "reason": "only a May 2021 announcement; too old",
+  "checked": "2026-12-01"
  }
 ]

@@ -1,24 +1,35 @@
 {
  "places": {
-  "food": 4,
+  "food": 3,
   "shop": 7,
   "stay": 0,
   "service": 2,
-  "atm": 68,
+  "atm": 106,
   "other": 0,
-  "total": 81
+  "total": 118
  },
  "online": {
   "shopping": 2,
+  "electronics": 0,
+  "clothing": 0,
   "jewellery": 4,
-  "metals": 4,
+  "metals": 6,
   "giftcards": 8,
   "travel": 1,
-  "internet": 15,
+  "tickets": 1,
+  "internet": 19,
   "privacy": 8,
-  "games": 2,
-  "charity": 20,
-  "total": 64
+  "software": 0,
+  "games": 1,
+  "food": 0,
+  "health": 0,
+  "home": 0,
+  "vehicles": 0,
+  "services": 0,
+  "education": 5,
+  "community": 0,
+  "charity": 40,
+  "total": 95
  },
  "rejected": {
   "no-name": 1
@@ -61,6 +72,11 @@
    "why": "same-id"
   },
   {
+   "kept": "osm:node/14122370452",
+   "dropped": "osm:node/14122370452",
+   "why": "same-id"
+  },
+  {
    "kept": "osm:node/13299449687",
    "dropped": "osm:node/13299449687",
    "why": "same-id"
@@ -86,6 +102,21 @@
    "why": "same-id"
   },
   {
+   "kept": "osm:node/14079233954",
+   "dropped": "osm:node/14079233954",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/14079233957",
+   "dropped": "osm:node/14079233957",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/14079309345",
+   "dropped": "osm:node/14079309345",
+   "why": "same-id"
+  },
+  {
    "kept": "osm:node/10052230876",
    "dropped": "osm:node/12388169771",
    "why": "same-website-100m"
@@ -99,8 +130,8 @@
  "onlineProblems": [],
  "httpWebsites": 0,
  "sources": [
-  "OpenStreetMap (Overpass API export): 80 (as of 2026-06-01T08:52:28.000Z)",
-  "OpenStreetMap (hand-checked sample): 3 (as of 2026-12-01T00:00:00.000Z)"
+  "OpenStreetMap (Overpass API export): 120 (as of 2026-12-01T18:34:19.000Z)",
+  "OpenStreetMap (hand-checked sample): 0 (as of 2026-12-01T00:00:00.000Z)"
  ],
  "excludedIds": []
 }

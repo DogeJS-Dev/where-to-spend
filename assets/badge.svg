@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" width="320" height="88" role="img" aria-labelledby="t">
+<title id="t">We accept Dogecoin. Find more places at dogejs.com/map</title>
+<rect x="1" y="1" width="318" height="86" rx="16" fill="#2F220C"/>
+<rect x="1" y="1" width="318" height="86" rx="16" fill="none" stroke="#FDC606" stroke-width="2"/>
+<g transform="translate(14 14) scale(.03)"><circle cx="1000" cy="1000" r="990" fill="#FFFAE8"/><g fill="#C2A633"><path d="M1024 659H881.12v281.69h224.79v117.94H881.12v281.67H1031c38.51 0 316.16 4.35 315.73-327.72S1077.44 659 1024 659z"/><path d="M1000 0C447.71 0 0 447.71 0 1000s447.71 1000 1000 1000 1000-447.71 1000-1000S1552.29 0 1000 0zm39.29 1540.1H677.14v-481.46H549.48V940.7h127.65V459.21h310.82c73.53 0 560.56-15.27 560.56 549.48 0 574.09-509.21 531.41-509.21 531.41z"/></g></g>
+<text x="92" y="35" font-family="Figtree, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#FDC606" letter-spacing=".5">WE ACCEPT</text>
+<text x="91" y="63" font-family="Montserrat, 'Arial Black', Arial, Helvetica, sans-serif" font-size="27" font-weight="900" fill="#FFFFFF">Dogecoin</text>
+<text x="302" y="78" text-anchor="end" font-family="Figtree, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#D9CFAF">dogejs.com/map</text>
+</svg>

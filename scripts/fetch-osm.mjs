@@ -9,6 +9,7 @@
      node scripts/fetch-osm.mjs --contact you@example.com
      node scripts/fetch-osm.mjs --regional             # seven smaller regional queries (dresel.systems), merged
      node scripts/fetch-osm.mjs --endpoint https://overpass.private.coffee/api/interpreter
+     node scripts/fetch-osm.mjs --any-spelling         # also currency:doge, payment:DogeCoin, currency:crypto:DOGE ...
      node scripts/fetch-osm.mjs --print-query          # show the query and stop
 
    Being a good guest (https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances):
@@ -22,8 +23,11 @@ import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const DOGE_KEYS = ['currency:DOGE', 'currency:XDG', 'payment:dogecoin', 'payment:doge'];
+/** --any-spelling: one more clause that matches the key by pattern, without regard to case (slower on the
+ *  server, so not the default). Keep in step with DOGE_KEY_PATTERN in src/osm.ts. */
+export const ANY_SPELLING = '^(currency|payment)(:crypto|:cryptocurrencies)?:(doge|dogecoin|xdg)$';
 
 /** The documented public instances with global coverage and no key (OSM wiki, Overpass API page). */
 export const ENDPOINTS = [
@@ -34,8 +38,8 @@ export const ENDPOINTS = [
 /** dresel.systems splits the world into regions; used with --regional (smaller, faster answers). */
 export const REGIONAL = ['api', 'api-na', 'api-ca', 'api-sa', 'api-as', 'api-af', 'api-oc'].map((p) => `https://ovp.dresel.systems/${p}/interpreter`);
 
-export function buildQuery(timeoutSec = 900) {
-  const sets = DOGE_KEYS.map((k) => `  nwr["${k}"~"^(yes|only)$"];`).join('\n');
+export function buildQuery(timeoutSec = 900, anySpelling = false) {
+  const sets = DOGE_KEYS.map((k) => `  nwr["${k}"~"^(yes|only)$",i];`).concat(anySpelling ? [`  nwr[~"${ANY_SPELLING}"~"^(yes|only)$",i];`] : []).join('\n');
   // "out tags center": tags plus one coordinate per element (a node's own, the centre of a way or relation).
   // No "meta": contributor names and ids are never downloaded.
   return `[out:json][timeout:${timeoutSec}][maxsize:536870912];\n(\n${sets}\n);\nout tags center qt;`;
@@ -100,6 +104,15 @@ export async function fetchOverpass({ query, endpoints = ENDPOINTS, maxTries = 8
   throw lastErr ?? new Error('no endpoint');
 }
 
+/** How many elements carry each Dogecoin key (any spelling) set to yes/only: the census for DATA-SOURCES.md. */
+export function countKeys(elements) {
+  const re = new RegExp(ANY_SPELLING, 'i');
+  const out = {};
+  for (const k of DOGE_KEYS) out[k] = 0;
+  for (const e of elements) for (const [k, v] of Object.entries(e.tags ?? {})) if ((DOGE_KEYS.includes(k) || re.test(k)) && /^(yes|only)$/i.test(String(v).trim())) out[k] = (out[k] ?? 0) + 1;
+  return out;
+}
+
 /** Elements from several answers, each element once (first answer wins), with the newest database time. */
 export function mergeAnswers(answers) {
   const seen = new Set();
@@ -118,7 +131,7 @@ export function mergeAnswers(answers) {
 }
 
 function parseArgs(argv) {
-  const o = { endpoints: [], out: null, contact: '', regional: false, print: false, min: 50, tries: 8, timeout: 900 };
+  const o = { endpoints: [], out: null, contact: '', regional: false, print: false, min: 50, tries: 8, timeout: 900, any: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--endpoint') o.endpoints.push(argv[++i]);
@@ -126,6 +139,7 @@ function parseArgs(argv) {
     else if (a === '--contact') o.contact = argv[++i];
     else if (a === '--regional') o.regional = true;
     else if (a === '--print-query') o.print = true;
+    else if (a === '--any-spelling') o.any = true;
     else if (a === '--min') o.min = Number(argv[++i]);
     else if (a === '--tries') o.tries = Number(argv[++i]);
     else if (a === '--timeout') o.timeout = Number(argv[++i]);
@@ -137,7 +151,7 @@ function parseArgs(argv) {
 
 export async function main(argv = process.argv.slice(2), deps = {}) {
   const o = parseArgs(argv);
-  const query = buildQuery(o.timeout);
+  const query = buildQuery(o.timeout, o.any);
   if (o.print) { console.log(query); return null; }
   const here = dirname(fileURLToPath(import.meta.url));
   const out = resolve(o.out ?? resolve(here, '../data/raw/osm.json'));
@@ -163,7 +177,7 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
   await writeFile(out + '.part', text);
   await rename(out + '.part', out);
   const sha = createHash('sha256').update(text).digest('hex');
-  const byKey = Object.fromEntries(DOGE_KEYS.map((k) => [k, data.elements.filter((e) => /^(yes|only)$/.test(e.tags?.[k] ?? '')).length]));
+  const byKey = countKeys(data.elements);
   log(`saved ${data.elements.length} elements (OSM data as of ${data.osm3s?.timestamp_osm_base || 'unknown'}) to ${out}`);
   log(`by tag: ${JSON.stringify(byKey)}  sha256 ${sha}`);
   return { out, count: data.elements.length, sha };

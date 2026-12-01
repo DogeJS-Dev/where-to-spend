@@ -113,14 +113,19 @@ describe('pipeline', () => {
     expect(r.places.places.length).toBeGreaterThan(5);
     expect(r.report.rejected['no-name']).toBe(1);
     for (const s of r.online.shops) expect(siteOf(s.evidence)).toBe(siteOf(s.url));
-    expect(VERSION).toBe('0.1.0');
+    expect(VERSION).toBe('0.2.0');
   });
   it('is deterministic and does not depend on input order', () => {
     const els = sample.elements as OsmElement[];
     const a = buildDataset({ osm: [{ label: 's', url: 'u', data: ans(els) }], online, ctx });
     const b = buildDataset({ osm: [{ label: 's', url: 'u', data: ans([...els].reverse()) }], online: [...online].reverse(), ctx });
     expect(JSON.stringify(a.places)).toBe(JSON.stringify(b.places));
-    expect(JSON.stringify(a.online)).toBe(JSON.stringify(b.online));
+    // online rows keep the order of the curated file (append-only = order added); the set is the same
+    const ids = (f: typeof a.online) => f.shops.map((x) => x.id);
+    expect([...ids(a.online)].sort()).toEqual([...ids(b.online)].sort());
+    expect(ids(b.online)).toEqual([...ids(a.online)].reverse());
+    const again = buildDataset({ osm: [{ label: 's', url: 'u', data: ans(els) }], online, ctx });
+    expect(JSON.stringify(again.online)).toBe(JSON.stringify(a.online));
   });
   it('dedupes: same id (first source wins), same website within 100 m, similar names within 100 m', () => {
     const fresh = ans([node(1, { name: 'Fresh name', shop: 'books', 'currency:DOGE': 'yes' })]);

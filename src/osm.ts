@@ -26,6 +26,10 @@ export interface OverpassResponse {
  *  cryptocurrencies is currency:<CODE>=yes; payment:dogecoin is the older style still found on the map;
  *  currency:XDG and payment:doge are rarer spellings of the same thing. */
 export const DOGE_KEYS = ['currency:DOGE', 'currency:XDG', 'payment:dogecoin', 'payment:doge'] as const;
+/** Any other spelling of the same idea, matched without regard to case: currency:doge, payment:DogeCoin,
+ *  currency:crypto:DOGE (from the 2021 proposal), payment:cryptocurrencies:dogecoin. The fetch script asks
+ *  for these only with --any-spelling; the build accepts them whenever they are in a snapshot. */
+export const DOGE_KEY_PATTERN = /^(currency|payment)(:crypto|:cryptocurrencies)?:(doge|dogecoin|xdg)$/i;
 const YES = new Set(['yes', 'only']);
 
 const PRIMARY = ['amenity', 'shop', 'tourism', 'craft', 'office', 'healthcare', 'leisure', 'club'] as const;
@@ -43,6 +47,7 @@ const NOT_A_WEBSITE = new Set(['coinmap.org', 'btcmap.org', 'openstreetmap.org',
 
 export function dogeTag(tags: Record<string, string>): string | undefined {
   for (const k of DOGE_KEYS) if (YES.has(String(tags[k] ?? '').trim().toLowerCase())) return k;
+  for (const k of Object.keys(tags).sort()) if (DOGE_KEY_PATTERN.test(k) && YES.has(String(tags[k] ?? '').trim().toLowerCase())) return cleanText(k, 60);
   return undefined;
 }
 
@@ -137,7 +142,7 @@ export function elementToPlace(el: OsmElement, ctx: ElementContext): Place | Rej
   const wd = domainOf(website);
   if (wd && [...NOT_A_WEBSITE].some((d) => wd === d || wd.endsWith('.' + d))) website = undefined;
 
-  const checked = [tags['check_date:currency:DOGE'], tags['check_date:currency:XDG'], tags.check_date, tags['survey:date']]
+  const checked = [tags['check_date:currency:DOGE'], tags['check_date:currency:XDG'], tags[`check_date:${tag}`], tags.check_date, tags['survey:date']]
     .map((d) => cleanDate(d, ctx.today)).filter((d): d is string => !!d).sort().pop();
 
   const precise = publicFront ? 5 : 3;
@@ -154,6 +159,7 @@ export function elementToPlace(el: OsmElement, ctx: ElementContext): Place | Rej
   if (address) place.address = address;
   if (city) place.city = city;
   if (country) place.country = country;
+  if (cc) place.cc = cc;
   if (oh) place.hours = oh;
   if (website) place.website = website;
   const phone = publicFront ? cleanPhone(tags.phone || tags['contact:phone']) : undefined;

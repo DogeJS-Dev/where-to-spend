@@ -39,6 +39,16 @@ export function validateOnline(input: unknown[], today: string): { shops: Online
     const shop: OnlineShop = { id: 'web:' + domainOf(url), name, category, url, how, evidence, checked };
     const processor = cleanText(r.processor, 40);
     if (processor) { if (how !== 'processor') return bad('a processor is named but how is "direct"'); shop.processor = processor; }
+    if (r.added !== undefined) {
+      const added = cleanDate(r.added, today);
+      if (!added) return bad('added must be a date (YYYY-MM-DD) not in the future');
+      shop.added = added;
+    }
+    if (r.stale !== undefined) {
+      const stale = cleanDate(r.stale, today);
+      if (!stale) return bad('stale must be a date (YYYY-MM-DD) not in the future');
+      shop.stale = stale;
+    }
     const country = cleanText(r.country, 2).toUpperCase();
     if (country) { if (!/^[A-Z]{2}$/.test(country)) return bad('country must be two letters'); shop.country = country; }
     const note = cleanText(r.note, 160);

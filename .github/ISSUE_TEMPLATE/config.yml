@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Where to spend Dogecoin (the map and list)
+    url: https://dogejs.com/map/
+    about: Use "Add a business" or "Report a problem" there; it fills in the issue for you.
+  - name: Add a shop with a door on OpenStreetMap
+    url: https://www.openstreetmap.org/
+    about: Tag it currency:DOGE=yes; it appears here at the next refresh, and on every map that uses OpenStreetMap.

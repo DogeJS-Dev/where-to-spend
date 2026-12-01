@@ -3,7 +3,7 @@
    online.json: online businesses we checked ourselves on their own websites (CC0 1.0).
    Fields marked optional are left out of the file when unknown (never null). */
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 1;
 export const PLACES_FORMAT = 'dogejs-where-to-spend-places';
 export const ONLINE_FORMAT = 'dogejs-where-to-spend-online';
@@ -12,7 +12,11 @@ export const ONLINE_FORMAT = 'dogejs-where-to-spend-online';
 export const PLACE_CATEGORIES = ['food', 'shop', 'stay', 'service', 'atm', 'other'] as const;
 export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
 
-export const ONLINE_CATEGORIES = ['shopping', 'jewellery', 'metals', 'giftcards', 'travel', 'internet', 'privacy', 'games', 'charity'] as const;
+/** Online categories. The list may grow in format version 1 (readers should show unknown values as "Other"). */
+export const ONLINE_CATEGORIES = [
+  'shopping', 'electronics', 'clothing', 'jewellery', 'metals', 'giftcards', 'travel', 'tickets', 'internet', 'privacy',
+  'software', 'games', 'food', 'health', 'home', 'vehicles', 'services', 'education', 'community', 'charity',
+] as const;
 export type OnlineCategory = (typeof ONLINE_CATEGORIES)[number];
 
 export interface Place {
@@ -29,6 +33,8 @@ export interface Place {
   city?: string;
   /** English country name (from addr:country, else from the bundled world outline). */
   country?: string;
+  /** ISO 3166-1 alpha-2 code of that country (added in 0.2.0). */
+  cc?: string;
   /** OSM opening_hours text as tagged. */
   hours?: string;
   website?: string;
@@ -58,6 +64,11 @@ export interface OnlineShop {
   evidence: string;
   /** YYYY-MM-DD the evidence page was read. */
   checked: string;
+  /** YYYY-MM-DD the entry was first listed (added in 0.2.0). */
+  added?: string;
+  /** YYYY-MM-DD a re-check found the evidence page no longer says Dogecoin (or no longer loads). The entry
+   *  stays listed, clearly marked, until it is confirmed or removed (added in 0.2.0). */
+  stale?: string;
   /** ISO 3166-1 alpha-2 where the business says where it is. */
   country?: string;
   /** A few words from the evidence page. */
@@ -83,6 +94,8 @@ export interface SourceInfo {
 export interface PlacesFile {
   format: typeof PLACES_FORMAT;
   version: typeof SCHEMA_VERSION;
+  /** The package release that built the file, e.g. "0.2.0" (added in 0.2.0). */
+  release?: string;
   dataAsOf: string;
   licence: Licence;
   sources: SourceInfo[];
@@ -93,6 +106,7 @@ export interface PlacesFile {
 export interface OnlineFile {
   format: typeof ONLINE_FORMAT;
   version: typeof SCHEMA_VERSION;
+  release?: string;
   dataAsOf: string;
   licence: Licence;
   counts: Record<OnlineCategory, number> & { total: number };

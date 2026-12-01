@@ -40,3 +40,18 @@ export function prettyHours(h: string): string {
     .replace(/\boff\b/g, 'closed')
     .replace(/,(?=\S)/g, ', ')).join(' · ');
 }
+
+/** Online list filter: category ("all" for every one), how Dogecoin is paid ("all", "direct", "processor") and words. */
+export function shopFilter(cat: string, how: string, q: string): (x: Indexed<OnlineShop>) => boolean {
+  const query = q.trim();
+  return (x) => (cat === 'all' || x.item.category === cat) && (how === 'all' || x.item.how === how) && (!query || matches(x.hay, query));
+}
+
+/** "az": by name; "checked": most recently checked first; "added": most recently added first (rows keep
+ *  the order they were added, so the original index breaks ties). Stable and locale-independent. */
+export function sortShops<T extends { item: OnlineShop; i: number }>(rows: T[], sort: string): T[] {
+  const byName = (a: T, b: T) => a.item.name.localeCompare(b.item.name, 'en', { sensitivity: 'base' }) || a.i - b.i;
+  if (sort === 'checked') return [...rows].sort((a, b) => b.item.checked.localeCompare(a.item.checked) || byName(a, b));
+  if (sort === 'added') return [...rows].sort((a, b) => (b.item.added ?? '').localeCompare(a.item.added ?? '') || b.i - a.i);
+  return [...rows].sort(byName);
+}

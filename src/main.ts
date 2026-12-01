@@ -18,6 +18,10 @@ function boot(): void {
     L: (window as unknown as { L?: unknown }).L,
     storage,
     geolocation: 'geolocation' in navigator ? navigator.geolocation : null,
+    clipboard: navigator.clipboard ?? null,
+    languages: navigator.languages?.length ? navigator.languages : [navigator.language],
+    numbersEl: document.getElementById('mp-numbers'),
+    embedEl: document.getElementById('mp-embed-code'),
   });
   app.start();
   const add = document.getElementById('mp-add-form');

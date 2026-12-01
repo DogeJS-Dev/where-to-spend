@@ -1,6 +1,6 @@
 {
   "name": "@dogejs/map",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Where to spend Dogecoin: a map and list of businesses that accept Dogecoin, built from OpenStreetMap and a hand-checked list. Static files only.",
   "keywords": [
     "dogecoin",
@@ -42,10 +42,14 @@
     "data/curated",
     "scripts",
     "vendor",
+    "assets",
+    "repo",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
+    "DATA-CHANGELOG.md",
     "DATA-SOURCES.md",
+    "CONTRIBUTING.md",
     "THIRD_PARTY_LICENSES"
   ],
   "engines": {
@@ -57,7 +61,8 @@
     "fetch:osm": "node scripts/fetch-osm.mjs",
     "places": "node scripts/build-places.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json"
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json",
+    "census": "node scripts/tag-census.mjs"
   },
   "dependencies": {},
   "devDependencies": {
