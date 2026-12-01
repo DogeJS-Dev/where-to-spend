@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "types": ["node"], "resolveJsonModule": true, "allowJs": false },
+  "include": ["src", "test", "scripts/*.d.mts", "../../shared"]
+}

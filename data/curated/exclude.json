@@ -1,0 +1,4 @@
+{
+ "note": "OSM element ids hidden from the map after a report, until OpenStreetMap is fixed. id like osm:node/123, a reason and the date.",
+ "exclude": []
+}

@@ -1,0 +1,73 @@
+{
+  "name": "@dogejs/map",
+  "version": "0.1.0",
+  "description": "Where to spend Dogecoin: a map and list of businesses that accept Dogecoin, built from OpenStreetMap and a hand-checked list. Static files only.",
+  "keywords": [
+    "dogecoin",
+    "doge",
+    "merchants",
+    "map",
+    "directory",
+    "openstreetmap",
+    "overpass",
+    "leaflet"
+  ],
+  "homepage": "https://dogejs.com/map/",
+  "bugs": {
+    "url": "https://github.com/DogeJS-Dev/where-to-spend/issues",
+    "email": "hello@dogejs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DogeJS-Dev/where-to-spend.git"
+  },
+  "author": "DogeJS contributors <hello@dogejs.com> (https://dogejs.com/)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/map.js"
+  ],
+  "main": "dist/index.mjs",
+  "module": "dist/index.mjs",
+  "types": "dist/types/packages/map/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/packages/map/src/index.d.ts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data/curated",
+    "scripts",
+    "vendor",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "DATA-SOURCES.md",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "site": "node build.mjs --site ../../../dogejs/site",
+    "fetch:osm": "node scripts/fetch-osm.mjs",
+    "places": "node scripts/build-places.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,106 @@
+{
+ "places": {
+  "food": 4,
+  "shop": 7,
+  "stay": 0,
+  "service": 2,
+  "atm": 68,
+  "other": 0,
+  "total": 81
+ },
+ "online": {
+  "shopping": 2,
+  "jewellery": 4,
+  "metals": 4,
+  "giftcards": 8,
+  "travel": 1,
+  "internet": 15,
+  "privacy": 8,
+  "games": 2,
+  "charity": 20,
+  "total": 64
+ },
+ "rejected": {
+  "no-name": 1
+ },
+ "excluded": 0,
+ "duplicates": [
+  {
+   "kept": "osm:node/360322132",
+   "dropped": "osm:node/360322132",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/12566034718",
+   "dropped": "osm:node/12566034718",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/11247150341",
+   "dropped": "osm:node/11247150341",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:way/474590186",
+   "dropped": "osm:way/474590186",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/12603482784",
+   "dropped": "osm:node/12603482784",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/3527767993",
+   "dropped": "osm:node/3527767993",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/11540618504",
+   "dropped": "osm:node/11540618504",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/13299449687",
+   "dropped": "osm:node/13299449687",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/13299460995",
+   "dropped": "osm:node/13299460995",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/8820945854",
+   "dropped": "osm:node/8820945854",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/11350564374",
+   "dropped": "osm:node/11350564374",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/9587755153",
+   "dropped": "osm:node/9587755153",
+   "why": "same-id"
+  },
+  {
+   "kept": "osm:node/10052230876",
+   "dropped": "osm:node/12388169771",
+   "why": "same-website-100m"
+  },
+  {
+   "kept": "osm:node/8345492697",
+   "dropped": "osm:node/12836760538",
+   "why": "same-website-100m"
+  }
+ ],
+ "onlineProblems": [],
+ "httpWebsites": 0,
+ "sources": [
+  "OpenStreetMap (Overpass API export): 80 (as of 2026-06-01T08:52:28.000Z)",
+  "OpenStreetMap (hand-checked sample): 3 (as of 2026-12-01T00:00:00.000Z)"
+ ],
+ "excludedIds": []
+}

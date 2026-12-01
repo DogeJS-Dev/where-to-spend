@@ -1,0 +1,288 @@
+{
+ "version": 0.6,
+ "generator": "hand-checked sample (see DATA-SOURCES.md)",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-01T00:00:00Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "x-dogejs": {
+  "retrieved": "2026-12-01",
+  "how": "Overpass API queries read one by one: ovp.dresel.systems (Europe and North America endpoints), overpass.osm.ch (Switzerland), overpass.atownsend.org.uk; values copied by hand from the answers. The full fetch (scripts/fetch-osm.mjs) replaces these."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 360322132,
+   "lat": 48.8105832,
+   "lon": 14.3159528,
+   "tags": {
+    "name": "EXPEDICE",
+    "shop": "books",
+    "addr:street": "Horní",
+    "addr:housenumber": "157",
+    "addr:postcode": "381 01",
+    "addr:city": "Český Krumlov",
+    "website": "https://kniha-expedice.cz",
+    "phone": "+420 380 713 148",
+    "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-12:00",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12566034718,
+   "lat": 43.5974787,
+   "lon": 1.4331838,
+   "tags": {
+    "name": "Le Loft Studio Créatif",
+    "craft": "photographer",
+    "addr:street": "Rue Benoît Arzac",
+    "addr:housenumber": "4",
+    "addr:postcode": "31300",
+    "addr:city": "Toulouse",
+    "website": "https://le-loft.studio",
+    "phone": "+33 6 84 93 27 58",
+    "opening_hours": "Tu-Sa 10:00-19:00",
+    "check_date": "2026-05-24",
+    "survey:date": "2025-02-07",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11247150341,
+   "lat": 46.2104948,
+   "lon": 6.1460166,
+   "tags": {
+    "addr:city": "Genève",
+    "addr:housenumber": "29bis",
+    "addr:postcode": "1201",
+    "addr:street": "Rue de Berne",
+    "amenity": "bureau_de_change",
+    "check_date": "2026-05-27",
+    "check_date:currency:XBT": "2026-08-25",
+    "currency:CHF": "yes",
+    "currency:DOGE": "yes",
+    "currency:XBT": "yes",
+    "email": "contact@rexchange.ch",
+    "name": "Rex Change",
+    "opening_hours": "Mo-Su 10:00-00:00",
+    "operator": "Rex Change Sàrl",
+    "phone": "+41 22 731 92 37",
+    "website": "https://www.rexchange.ch/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 474590186,
+   "center": {
+    "lat": 46.3020606,
+    "lon": 25.2892995
+   },
+   "tags": {
+    "name": "CSEPP Bistro",
+    "amenity": "cafe",
+    "addr:street": "Strada 1 Decembrie 1918",
+    "addr:housenumber": "9/B",
+    "addr:postcode": "535600",
+    "addr:city": "Székelyudvarhely",
+    "website": "https://coinmap.org/venue/484389",
+    "check_date": "2024-12-24",
+    "survey:date": "2024-01-18",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12603482784,
+   "lat": 42.1856248,
+   "lon": -112.2381518,
+   "tags": {
+    "name": "Ward's ACE & Country Store",
+    "shop": "doityourself",
+    "addr:street": "65 N 300 E",
+    "addr:postcode": "83252",
+    "addr:city": "Malad City",
+    "addr:state": "ID",
+    "website": "https://www.wardsace.com/",
+    "opening_hours": "Mo-Sa 08:00-19:00",
+    "check_date": "2025-02-20",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3527767993,
+   "lat": 37.1699671,
+   "lon": -3.607137,
+   "tags": {
+    "name": "Tiendas Agatha",
+    "shop": "cosmetics",
+    "addr:street": "Calle Arabial",
+    "addr:housenumber": "32",
+    "addr:postcode": "18004",
+    "addr:city": "Granada",
+    "website": "https://agatha.tienda",
+    "phone": "+34958100101",
+    "opening_hours": "Mo-Fr 10:00-14:00,17:00-21:00; Sa 10:00-14:00",
+    "check_date": "2025-07-01",
+    "currency:XBT": "yes",
+    "payment:dogecoin": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11540618504,
+   "lat": 37.1879569,
+   "lon": -3.6133226,
+   "tags": {
+    "name": "Tiendas Agatha",
+    "shop": "cosmetics",
+    "addr:street": "Avenida del Sur",
+    "addr:housenumber": "8",
+    "addr:postcode": "18014",
+    "addr:city": "Granada",
+    "website": "https://agatha.tienda",
+    "phone": "+34 958 200 601",
+    "opening_hours": "Mo-Sa 10:00-14:00,17:00-21:00",
+    "check_date:currency:XBT": "2025-12-06",
+    "survey:date": "2024-01-22",
+    "currency:XBT": "yes",
+    "payment:dogecoin": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14122370452,
+   "lat": 45.5414769,
+   "lon": 13.6567944,
+   "tags": {
+    "amenity": "shower",
+    "payment:dogecoin": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13299449687,
+   "lat": 48.7310554,
+   "lon": 19.1372785,
+   "tags": {
+    "name": "Kvakomat - Bitcoin ATM - Europa SC",
+    "amenity": "atm",
+    "operator": "Kvakomat by KvaPay",
+    "addr:city": "Banska Bystrica",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13299460995,
+   "lat": 48.714483,
+   "lon": 21.2388543,
+   "tags": {
+    "name": "Kvakomat - Bitcoin ATM - OC Galéria",
+    "amenity": "atm",
+    "operator": "Kvakomat by KvaPay",
+    "addr:city": "Košice",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8820945854,
+   "lat": 38.1855967,
+   "lon": 15.5595474,
+   "tags": {
+    "name": "CryptoLocalATM",
+    "amenity": "atm",
+    "operator": "CryptoLocalATM",
+    "addr:city": "Messina",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11350564374,
+   "lat": 49.2167715,
+   "lon": 16.6078577,
+   "tags": {
+    "name": "Bitcoinmat",
+    "amenity": "atm",
+    "operator": "Bitcoinmat",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9587755153,
+   "lat": 41.7139976,
+   "lon": 44.7578626,
+   "tags": {
+    "amenity": "atm",
+    "brand": "BitXChange",
+    "operator": "BitXChange",
+    "currency:DOGE": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14079233954,
+   "lat": 33.9753399,
+   "lon": -86.0579655,
+   "tags": {
+    "name": "Conoco",
+    "amenity": "atm",
+    "brand": "ByteFederal",
+    "addr:housenumber": "803",
+    "addr:street": "West Grand Avenue",
+    "addr:city": "Rainbow City",
+    "opening_hours": "Mo-Su 07:00-20:00",
+    "cash_in": "yes",
+    "cash_out": "no",
+    "currency:DOGE": "yes",
+    "currency:XBT": "yes",
+    "currency:USD": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14079233957,
+   "lat": 34.6828744,
+   "lon": -86.7378164,
+   "tags": {
+    "name": "Chevron",
+    "amenity": "atm",
+    "brand": "ByteFederal",
+    "addr:housenumber": "8530",
+    "addr:street": "Madison Boulevard",
+    "addr:city": "Madison",
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "cash_in": "yes",
+    "cash_out": "no",
+    "currency:DOGE": "yes",
+    "currency:XBT": "yes",
+    "currency:USD": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14079309345,
+   "lat": 34.7134734,
+   "lon": -86.6596256,
+   "tags": {
+    "name": "Mystik Food Mart (Citgo Gas Station)",
+    "amenity": "atm",
+    "brand": "ByteFederal",
+    "addr:housenumber": "6214",
+    "addr:street": "Old Madison Pike",
+    "addr:city": "Huntsville",
+    "opening_hours": "Mo-Su 06:00-22:00",
+    "cash_in": "yes",
+    "cash_out": "no",
+    "currency:DOGE": "yes",
+    "currency:XBT": "yes",
+    "currency:USD": "yes"
+   }
+  }
+ ]
+}

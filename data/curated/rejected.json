@@ -1,0 +1,317 @@
+[
+ {
+  "name": "Newegg",
+  "verdict": "reject",
+  "url": "https://kb.newegg.com/knowledge-base/accepted-payment-methods",
+  "reason": "lists BitPay only, never names Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "hasky00/doge-map",
+  "verdict": "reject-source",
+  "url": "https://github.com/hasky00/doge-map",
+  "reason": "locations.ts is a demo dataset of invented places (\"replace with real OSM / community data later\")",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "qlpqlp/dogecoin-stores",
+  "verdict": "leads-only",
+  "url": "https://github.com/qlpqlp/dogecoin-stores",
+  "reason": "no licence file: all rights reserved; contains personal emails; used only as leads",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Dogebeans Coffee",
+  "verdict": "reject",
+  "url": "https://dogebeans.com/",
+  "reason": "site has no content (empty page)",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Dogecoin Swag",
+  "verdict": "reject",
+  "url": "https://dogecoinswag.store/",
+  "reason": "merch named after Dogecoin; no statement it accepts DOGE",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Shiba Coffee and Tea",
+  "verdict": "reject",
+  "url": "https://shibacoffeeandtea.com/",
+  "reason": "no mention of Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Qrate Doge",
+  "verdict": "reject",
+  "url": "https://qrate.store/",
+  "reason": "domain now an unrelated directory",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Good Clean Wine",
+  "verdict": "reject",
+  "url": "https://goodclean.wine",
+  "reason": "no mention of Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "CheapAir",
+  "verdict": "reject",
+  "url": "https://www.cheapair.com/travel/buy-flights-with-bitcoin-btc",
+  "reason": "page names no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "REGXA",
+  "verdict": "reject",
+  "url": "https://regxa.com/doge-vps-hosting",
+  "reason": "page titled DOGE VPS but lists only BTC, ETH, USDT, USDC, DAI",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BTC-VPS.COM",
+  "verdict": "leads-only",
+  "url": "https://btc-vps.com/buy-vps-with-crypto/doge",
+  "reason": "third-party directory of providers; not a merchant",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "dogecoinshirts.net",
+  "verdict": "unreachable",
+  "url": "https://dogecoinshirts.net/",
+  "reason": "could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "buygolfshirts.com",
+  "verdict": "unreachable",
+  "url": "https://www.buygolfshirts.com/We-Accept-Dogecoin-a/301.htm",
+  "reason": "fetch error",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Kryptomate",
+  "verdict": "unreachable",
+  "url": "https://kryptomate.com/pay-with/dogecoin",
+  "reason": "client error",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "GiveWell",
+  "verdict": "reject",
+  "url": "https://www.givewell.org/about/donate/cryptocurrency",
+  "reason": "Dogecoin not in its list of accepted coins",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Gandi",
+  "verdict": "reject",
+  "url": "https://helpdesk.gandi.net/hc/en-us/articles/14005045715100-Accepted-Payment-Methods",
+  "reason": "BitPay at Gandi: ETH, BTC, BCH only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Keys4Coins",
+  "verdict": "reject",
+  "url": "https://www.keys4coins.com/",
+  "reason": "only customer reviews mention Dogecoin; the business does not say it",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Travala",
+  "verdict": "unreachable",
+  "url": "https://help.travala.com/hc/en-us/articles/27245748245273",
+  "reason": "help page could not be fetched; home page names no coins",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Namecheap",
+  "verdict": "reject",
+  "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/",
+  "reason": "we also accept cryptocurrency but no coin list naming Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "The Value Hosted",
+  "verdict": "reject",
+  "url": "https://www.valuehosted.com/payment-options/",
+  "reason": "BitPay named, Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Jomashop",
+  "verdict": "reject",
+  "url": "https://www.jomashop.com/pay-with-bitcoin-ethereum-dogecoin-sale.html",
+  "reason": "page title says Bitcoin Ethereum Dogecoin but no coin list retrievable; help page unreachable",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Mailbird",
+  "verdict": "reject",
+  "url": "https://support.getmailbird.com/hc/en-us/articles/12547487367063",
+  "reason": "we do not support crypto payments at the moment",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Zain Hosting",
+  "verdict": "reject",
+  "url": "https://www.zainhosting.com/dogecoin-web-hosting-buy-domain-through-doge-coins/",
+  "reason": "only evidence is a January 2018 post; too old",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BitLaunch",
+  "verdict": "reject",
+  "url": "https://bitlaunch.io/",
+  "reason": "does not name Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Njalla",
+  "verdict": "unreachable",
+  "url": "https://njal.la/",
+  "reason": "blocked for fetching",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "BullionStar",
+  "verdict": "reject",
+  "url": "https://www.bullionstar.com/help/bitcoin",
+  "reason": "accepted list has no Dogecoin",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Yoho Mobile",
+  "verdict": "reject",
+  "url": "https://yohomobile.com/ro-RO/faq-esim-providers-accepting-crypto",
+  "reason": "& more only; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "CoinGate store directory",
+  "verdict": "leads-only",
+  "url": "https://coingate.com/stores/category/communication",
+  "reason": "processor showcase; does not say which coins each store takes",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "CDKeys",
+  "verdict": "reject",
+  "url": "https://cdkeys.com/faqs/",
+  "reason": "FAQ names no cryptocurrency",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Hostinger",
+  "verdict": "reject",
+  "url": "https://www.hostinger.com/support/1583236-what-payment-methods-are-available-at-hostinger/",
+  "reason": "Crypto payments without naming Dogecoin; reported paused in 2025",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "ExpressVPN",
+  "verdict": "reject",
+  "url": "https://www.expressvpn.com/features/buy-vpn-with-bitcoin",
+  "reason": "names \"Dogecoin Core\" only as a wallet in a Bitcoin section; no statement it takes DOGE",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Private Internet Access",
+  "verdict": "unreachable",
+  "url": "https://www.privateinternetaccess.com/helpdesk/kb/",
+  "reason": "help page could not be fetched",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Wikimedia",
+  "verdict": "reject",
+  "url": "https://meta.wikimedia.org/wiki/Requests_for_comment/Stop_accepting_cryptocurrency_donations",
+  "reason": "stopped accepting crypto donations",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "RapidSeedbox",
+  "verdict": "reject",
+  "url": "https://www.rapidseedbox.com/legal",
+  "reason": "terms say cryptocurrencies in general; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "ZenMarket",
+  "verdict": "reject",
+  "url": "https://zenmarket.jp/payment.aspx",
+  "reason": "Bitcoin, Litecoin, Ethereum and 45 more; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "HostSailor",
+  "verdict": "reject",
+  "url": "https://hostsailor.com/how-to-pay-with-cryptocurrencies/",
+  "reason": "50+ other altcoins via CoinGate; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "ASPCA",
+  "verdict": "reject",
+  "url": "https://www.aspca.org/ways-to-give/donate-cryptocurrency-aspca",
+  "reason": "Bitcoin, Ethereum, and several other; Dogecoin not named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Food For Life Global",
+  "verdict": "reject",
+  "url": "https://ffl.org/23868/donate-dogecoin/",
+  "reason": "only a September 2021 article; too old to rely on",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Animal Aid Unlimited",
+  "verdict": "reject",
+  "url": "https://www.animalaidunlimited.org/how-to-help/crypto/",
+  "reason": "no coin named",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "The Water Project",
+  "verdict": "reject",
+  "url": "https://thewaterproject.org/donate-cryptocurrency",
+  "reason": "current page does not name Dogecoin (only in a price ticker)",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Dallas Mavericks",
+  "verdict": "unreachable",
+  "url": "https://shop.mavs.com/",
+  "reason": "shop page could not be fetched; only a 2021 announcement title was readable",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "airBaltic",
+  "verdict": "reject",
+  "url": "https://www.airbaltic.com/en/before-you-fly/payment-options",
+  "reason": "current payment options list no cryptocurrency",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Sling TV",
+  "verdict": "reject",
+  "url": "https://www.sling.com/help/en/account-questions/billing-payments/bitpay",
+  "reason": "help page names no coins",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Scan UK",
+  "verdict": "reject",
+  "url": "https://www.scan.co.uk/info/bitcoin",
+  "reason": "Bitcoin only",
+  "checked": "2026-12-01"
+ },
+ {
+  "name": "Proxiware",
+  "verdict": "reject",
+  "url": "https://intercom.help/proxiware-llc/en/articles/7126863-accepted-payment-methods",
+  "reason": "Bitcoin, Ethereum, USDT, and others; Dogecoin not named",
+  "checked": "2026-12-01"
+ }
+]
